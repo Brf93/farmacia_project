@@ -81,7 +81,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idAgendaMail"
+    ],
     "fks": [
       {
         "column": "idAgendaMail",
@@ -164,7 +166,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idAgendaTel"
+    ],
     "fks": [
       {
         "column": "idAgendaTel",
@@ -290,7 +294,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idOpcion"
+    ],
     "fks": [
       {
         "column": "idAtributo",
@@ -639,7 +645,7 @@
     "fks": [],
     "unique": [],
     "checks": 0,
-    "module": "07_Logistica_Envios"
+    "module": "05_Compras_Recepcion"
   },
   "Clientes": {
     "columns": [
@@ -788,7 +794,7 @@
     ],
     "unique": [],
     "checks": 1,
-    "module": "03_Precios_Descuentos"
+    "module": "05_Compras_Recepcion"
   },
   "CopiasRemitos": {
     "columns": [
@@ -815,7 +821,7 @@
       ]
     ],
     "checks": 0,
-    "module": "07_Logistica_Envios"
+    "module": "05_Compras_Recepcion"
   },
   "Credenciales": {
     "columns": [
@@ -1178,7 +1184,7 @@
     "fks": [
       {
         "column": "idMotivo",
-        "ref_table": "MotivosRemitosDevoluciones",
+        "ref_table": "MotivosDevolucionesProveedor",
         "ref_column": "idMotivoDev"
       },
       {
@@ -1589,7 +1595,7 @@
     ],
     "unique": [],
     "checks": 1,
-    "module": "05_Compras_Proveedores"
+    "module": "05_Compras_Recepcion"
   },
   "DetallesPreciosProdOOSS": {
     "columns": [
@@ -1693,8 +1699,15 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idDetalleReembolso"
+    ],
     "fks": [
+      {
+        "column": "idMetodoReembolso",
+        "ref_table": "MetodosReembolsos",
+        "ref_column": "idMetodoReembolso"
+      },
       {
         "column": "idDivisa",
         "ref_table": "Divisas",
@@ -1959,11 +1972,6 @@
     "fks": [
       {
         "column": "idProductoObraSocial",
-        "ref_table": "ListaPreciosDescuento",
-        "ref_column": "idListaPreciosDescuento"
-      },
-      {
-        "column": "idProductoObraSocial",
         "ref_table": "DetallesPreciosProdOOSS",
         "ref_column": "idProductoObraSocial"
       },
@@ -2010,8 +2018,20 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idDevolucionRealizada"
+    ],
     "fks": [
+      {
+        "column": "idDevolucion",
+        "ref_table": "DevolucionesSolicitadas",
+        "ref_column": "idDevolucion"
+      },
+      {
+        "column": "idNotaCredito",
+        "ref_table": "NotasComerciales",
+        "ref_column": "idNota"
+      },
       {
         "column": "idEntidadCliente",
         "ref_table": "Entidades",
@@ -2049,8 +2069,15 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idDevolucion"
+    ],
     "fks": [
+      {
+        "column": "idMotivoDevolucion",
+        "ref_table": "MotivosDevolucionesCliente",
+        "ref_column": "idMotivoDev"
+      },
       {
         "column": "idDevolucion",
         "ref_table": "Gestiones",
@@ -2370,7 +2397,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idEntidadDestinatario"
+    ],
     "fks": [
       {
         "column": "idEntidadDestinatario",
@@ -2432,7 +2461,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idEnvio"
+    ],
     "fks": [
       {
         "column": "idEntidadDestinatario",
@@ -2537,7 +2568,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idEstadoGestion"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
@@ -2591,7 +2624,7 @@
     "fks": [],
     "unique": [],
     "checks": 0,
-    "module": "05_Compras_Proveedores"
+    "module": "05_Compras_Recepcion"
   },
   "EstadosPedidos": {
     "columns": [
@@ -2996,7 +3029,7 @@
     "checks": 0,
     "module": "08_Devoluciones_Cancelaciones_Reembolsos"
   },
-  "HistorialesDevoluciones": {
+  "HistorialesDevolucionesProveedor": {
     "columns": [
       {
         "name": "idHistDev",
@@ -3042,7 +3075,7 @@
     "checks": 0,
     "module": "08_Devoluciones_Cancelaciones_Reembolsos"
   },
-  "HistorialesDevolucionesVentas": {
+  "HistorialesDevolucionesCliente": {
     "columns": [
       {
         "name": "idHistorialDevolucion",
@@ -3224,7 +3257,7 @@
     ],
     "unique": [],
     "checks": 0,
-    "module": "05_Compras_Proveedores"
+    "module": "05_Compras_Recepcion"
   },
   "HistorialesPedidos": {
     "columns": [
@@ -3441,7 +3474,7 @@
     ],
     "unique": [],
     "checks": 0,
-    "module": "05_Compras_Proveedores"
+    "module": "05_Compras_Recepcion"
   },
   "HistorialesReembolsos": {
     "columns": [
@@ -3720,6 +3753,11 @@
         "column": "idListaPreciosProveedor",
         "ref_table": "ListasOrigen",
         "ref_column": "idListaOrigen"
+      },
+      {
+        "column": "idEntidadProveedor",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
       }
     ],
     "unique": [],
@@ -3891,7 +3929,7 @@
       {
         "name": "idRemito",
         "type": "INT",
-        "not_null": true,
+        "not_null": false,
         "identity": false
       }
     ],
@@ -3976,7 +4014,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idLoteRechazado"
+    ],
     "fks": [
       {
         "column": "idProductoSKU",
@@ -4064,7 +4104,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idProductoBase"
+    ],
     "fks": [
       {
         "column": "idPrincipioActivo",
@@ -4216,7 +4258,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idMetodoReembolso"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
@@ -4264,13 +4308,15 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idMotivoCancel"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
     "module": "08_Devoluciones_Cancelaciones_Reembolsos"
   },
-  "MotivosDevoluciones": {
+  "MotivosDevolucionesCliente": {
     "columns": [
       {
         "name": "idMotivoDev",
@@ -4285,7 +4331,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idMotivoDev"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
@@ -4329,7 +4377,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idMotivoNota"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
@@ -4350,13 +4400,15 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idMotivoCanc"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
-    "module": "05_Compras_Proveedores"
+    "module": "05_Compras_Recepcion"
   },
-  "MotivosRemitosDevoluciones": {
+  "MotivosDevolucionesProveedor": {
     "columns": [
       {
         "name": "idMotivoDev",
@@ -4371,11 +4423,13 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idMotivoDev"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
-    "module": "07_Logistica_Envios"
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
   },
   "NotasComerciales": {
     "columns": [
@@ -4392,7 +4446,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idNota"
+    ],
     "fks": [
       {
         "column": "idTipoNota",
@@ -4448,7 +4504,7 @@
     ],
     "unique": [],
     "checks": 0,
-    "module": "05_Compras_Proveedores"
+    "module": "05_Compras_Recepcion"
   },
   "Organizaciones": {
     "columns": [
@@ -4651,7 +4707,7 @@
       {
         "name": "idOpcion",
         "type": "INT",
-        "not_null": true,
+        "not_null": false,
         "identity": false
       },
       {
@@ -4667,8 +4723,21 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idProductoSKU",
+      "idAtributo"
+    ],
     "fks": [
+      {
+        "column": "idOpcion",
+        "ref_table": "AtributosOpciones",
+        "ref_column": "idOpcion"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
       {
         "column": "idAtributo",
         "ref_table": "Atributos",
@@ -4737,7 +4806,7 @@
         "name": "idProductoBase",
         "type": "INT",
         "not_null": true,
-        "identity": true
+        "identity": false
       },
       {
         "name": "idEcalaTempreatura",
@@ -4810,7 +4879,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idProductoBase"
+    ],
     "fks": [
       {
         "column": "idFormaGalenica",
@@ -4870,7 +4941,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idProductoBase"
+    ],
     "fks": [
       {
         "column": "idCategoria",
@@ -5451,7 +5524,7 @@
     ],
     "unique": [],
     "checks": 0,
-    "module": "07_Logistica_Envios"
+    "module": "05_Compras_Recepcion"
   },
   "ReportesAfiliados": {
     "columns": [
@@ -5550,7 +5623,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idRolOrgProductos"
+    ],
     "fks": [
       {
         "column": "idOrganizacion",
@@ -5757,8 +5832,15 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idStockRechazo"
+    ],
     "fks": [
+      {
+        "column": "idLoteRechazado",
+        "ref_table": "LotesRechazados",
+        "ref_column": "idLoteRechazado"
+      },
       {
         "column": "idAlmacen",
         "ref_table": "Almacenes",
@@ -5885,7 +5967,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idTipo"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
@@ -6046,6 +6130,11 @@
         "column": "idTipoContactoEnvase",
         "ref_table": "TiposContactoEnvase",
         "ref_column": "idTipoContactoEnvase"
+      },
+      {
+        "column": "idMaterialEnvase",
+        "ref_table": "TiposMaterialEnvase",
+        "ref_column": "idTipoMaterial"
       }
     ],
     "unique": [
@@ -6135,7 +6224,7 @@
       ]
     ],
     "checks": 0,
-    "module": "05_Compras_Proveedores"
+    "module": "05_Compras_Recepcion"
   },
   "TiposDomicilio": {
     "columns": [
@@ -6351,7 +6440,7 @@
       ]
     ],
     "checks": 0,
-    "module": "07_Logistica_Envios"
+    "module": "05_Compras_Recepcion"
   },
   "TiposVentaMedicamento": {
     "columns": [
@@ -6617,7 +6706,7 @@
       {
         "name": "idGestion",
         "type": "INT",
-        "not_null": true,
+        "not_null": false,
         "identity": false
       },
       {
@@ -6655,8 +6744,8 @@
       },
       {
         "column": "idGestion",
-        "ref_table": "Pedidos",
-        "ref_column": "idPedido"
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
       }
     ],
     "unique": [],
@@ -6997,7 +7086,7 @@
     ],
     "unique": [],
     "checks": 1,
-    "module": "07_Logistica_Envios"
+    "module": "05_Compras_Recepcion"
   },
   "detallesReporteAfiliados": {
     "columns": [
@@ -7068,7 +7157,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idDetRepotAfiliado"
+    ],
     "fks": [
       {
         "column": "idAfiliado",
@@ -7161,7 +7252,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idDetRepotFactura"
+    ],
     "fks": [
       {
         "column": "idDivisa",
@@ -7203,7 +7296,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idEstadoNota"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
@@ -7224,7 +7319,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idMotivoReembolso"
+    ],
     "fks": [],
     "unique": [],
     "checks": 0,
@@ -7275,8 +7372,20 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idNotaCredito"
+    ],
     "fks": [
+      {
+        "column": "idMotivoNota",
+        "ref_table": "MotivosNotas",
+        "ref_column": "idMotivoNota"
+      },
+      {
+        "column": "idNotaCredito",
+        "ref_table": "NotasComerciales",
+        "ref_column": "idNota"
+      },
       {
         "column": "idDivisa",
         "ref_table": "Divisas",
@@ -7342,8 +7451,20 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idNotaDebito"
+    ],
     "fks": [
+      {
+        "column": "idMotivoNota",
+        "ref_table": "MotivosNotas",
+        "ref_column": "idMotivoNota"
+      },
+      {
+        "column": "idNotaDebito",
+        "ref_table": "NotasComerciales",
+        "ref_column": "idNota"
+      },
       {
         "column": "idDivisa",
         "ref_table": "Divisas",
@@ -7453,7 +7574,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idDescuento"
+    ],
     "fks": [
       {
         "column": "idDescuento",
@@ -7520,7 +7643,9 @@
         "identity": false
       }
     ],
-    "pk": [],
+    "pk": [
+      "idValidacionReIngreso"
+    ],
     "fks": [
       {
         "column": "idStockLote",
@@ -7649,7 +7774,7 @@
     ],
     "unique": [],
     "checks": 1,
-    "module": "07_Logistica_Envios"
+    "module": "05_Compras_Recepcion"
   },
   "tiposDescuentos": {
     "columns": [
@@ -7716,7 +7841,7 @@
       {
         "name": "IdIngresoDevolucion",
         "type": "INT",
-        "not_null": true,
+        "not_null": false,
         "identity": false
       },
       {

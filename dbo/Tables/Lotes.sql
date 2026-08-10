@@ -7,7 +7,10 @@ CREATE TABLE [dbo].[Lotes] (
     [fechaIngreso]           DATETIME     NOT NULL,
     [cantidadInicialProdSKU] INT          NOT NULL,
     [idUnidadDeMedida]       INT          NOT NULL,
-    [idRemito]               INT          NOT NULL,
+    -- Nullable: un lote puede entrar sin remito de proveedor (carga inicial por migracion,
+    -- ajuste por conteo fisico, donacion, produccion propia). El origen del movimiento
+    -- se registra en HistorialesStock.idTipoOperacion.
+    [idRemito]               INT          NULL,
     CONSTRAINT [PK__Lotes__1B91FFCB0E742209] PRIMARY KEY CLUSTERED ([idLote] ASC),
     CONSTRAINT [CK_CantidadInicialLote] CHECK ([cantidadInicialProdSKU]>(0)),
     CONSTRAINT [CK_Lotes_Fechas] CHECK ([fechaVencimiento]>[fechaFabricacion]),

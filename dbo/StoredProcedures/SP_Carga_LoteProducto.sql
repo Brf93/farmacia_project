@@ -7,7 +7,7 @@ CREATE   PROCEDURE [dbo].[SP_Carga_LoteProducto]
     @fechaIngreso         datetime = NULL,
     @cantidadInicial      int,
     @idUnidadDeMedida     int,
-    @idRemito             int,
+    @idRemito             int = NULL,         -- NULL = ingreso sin remito (carga inicial, ajuste, donacion)
     @idEstadoLote         int = 1,            -- p.ej. 1 = Disponible
     @idTipoOperacion      int = NULL,         -- si NULL, busca 'Ingreso'
     @idLote               int  OUTPUT,

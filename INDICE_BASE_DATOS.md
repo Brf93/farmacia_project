@@ -1,6 +1,8 @@
 # Indice de Base de Datos - FarmaciaV2_5
 
-Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tablas, 709 columnas, 267 foreign keys).
+Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tablas, 709 columnas, 266 foreign keys).
+
+> Actualizado tras los cambios del 2026-08-10: `Ventas.idGestion` ahora es nullable y apunta a `Gestiones`; `Lotes.idRemito` es nullable; se elimino el FK duplicado de `DetallesVentasOOSS` hacia `ListaPreciosDescuento`.
 
 ## Resumen por modulo propuesto
 
@@ -8,65 +10,61 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
 |---|---|---|---|
 | 01_Core_Entidades | 32 | 35 | 1 |
 | 02_Catalogo_Productos | 31 | 30 | 0 |
-| 03_Precios_Descuentos | 13 | 11 | 9 |
+| 03_Precios_Descuentos | 12 | 11 | 6 |
 | 04_Ventas_Facturacion | 20 | 19 | 21 |
-| 05_Compras_Proveedores | 7 | 3 | 8 |
+| 05_Compras_Recepcion | 14 | 12 | 12 |
 | 06_Stock_Inventario | 10 | 8 | 13 |
-| 07_Logistica_Envios | 13 | 10 | 9 |
-| 08_Devoluciones_Cancelaciones_Reembolsos | 21 | 11 | 27 |
+| 07_Logistica_Envios | 6 | 5 | 4 |
+| 08_Devoluciones_Cancelaciones_Reembolsos | 22 | 12 | 26 |
 | 09_Pedidos_Gestion | 12 | 8 | 7 |
-| 10_Obra_Social_Afiliados | 9 | 12 | 12 |
+| 10_Obra_Social_Afiliados | 9 | 12 | 11 |
 | 11_Reportes | 4 | 2 | 11 |
 
 ## Dependencias cruzadas entre modulos (quien apunta a quien)
 
 | Modulo origen | Modulo destino | # FKs |
 |---|---|---|
-| 08_Devoluciones_Cancelaciones_Reembolsos | 09_Pedidos_Gestion | 10 |
 | 04_Ventas_Facturacion | 03_Precios_Descuentos | 10 |
+| 08_Devoluciones_Cancelaciones_Reembolsos | 09_Pedidos_Gestion | 10 |
 | 04_Ventas_Facturacion | 01_Core_Entidades | 7 |
-| 07_Logistica_Envios | 01_Core_Entidades | 5 |
+| 05_Compras_Recepcion | 01_Core_Entidades | 7 |
 | 06_Stock_Inventario | 02_Catalogo_Productos | 5 |
-| 10_Obra_Social_Afiliados | 01_Core_Entidades | 4 |
-| 08_Devoluciones_Cancelaciones_Reembolsos | 02_Catalogo_Productos | 4 |
-| 10_Obra_Social_Afiliados | 03_Precios_Descuentos | 4 |
 | 03_Precios_Descuentos | 02_Catalogo_Productos | 4 |
 | 06_Stock_Inventario | 01_Core_Entidades | 4 |
-| 09_Pedidos_Gestion | 01_Core_Entidades | 3 |
+| 08_Devoluciones_Cancelaciones_Reembolsos | 02_Catalogo_Productos | 4 |
+| 10_Obra_Social_Afiliados | 01_Core_Entidades | 4 |
 | 04_Ventas_Facturacion | 02_Catalogo_Productos | 3 |
 | 08_Devoluciones_Cancelaciones_Reembolsos | 01_Core_Entidades | 3 |
 | 08_Devoluciones_Cancelaciones_Reembolsos | 04_Ventas_Facturacion | 3 |
-| 05_Compras_Proveedores | 01_Core_Entidades | 3 |
-| 11_Reportes | 10_Obra_Social_Afiliados | 3 |
+| 08_Devoluciones_Cancelaciones_Reembolsos | 05_Compras_Recepcion | 3 |
+| 09_Pedidos_Gestion | 01_Core_Entidades | 3 |
+| 10_Obra_Social_Afiliados | 03_Precios_Descuentos | 3 |
 | 11_Reportes | 03_Precios_Descuentos | 3 |
-| 03_Precios_Descuentos | 04_Ventas_Facturacion | 2 |
-| 08_Devoluciones_Cancelaciones_Reembolsos | 05_Compras_Proveedores | 2 |
-| 09_Pedidos_Gestion | 03_Precios_Descuentos | 2 |
+| 11_Reportes | 10_Obra_Social_Afiliados | 3 |
+| 05_Compras_Recepcion | 02_Catalogo_Productos | 2 |
+| 06_Stock_Inventario | 05_Compras_Recepcion | 2 |
+| 07_Logistica_Envios | 01_Core_Entidades | 2 |
 | 08_Devoluciones_Cancelaciones_Reembolsos | 03_Precios_Descuentos | 2 |
-| 08_Devoluciones_Cancelaciones_Reembolsos | 07_Logistica_Envios | 2 |
-| 07_Logistica_Envios | 02_Catalogo_Productos | 2 |
-| 05_Compras_Proveedores | 03_Precios_Descuentos | 2 |
-| 10_Obra_Social_Afiliados | 04_Ventas_Facturacion | 2 |
-| 06_Stock_Inventario | 07_Logistica_Envios | 2 |
+| 09_Pedidos_Gestion | 03_Precios_Descuentos | 2 |
 | 10_Obra_Social_Afiliados | 02_Catalogo_Productos | 2 |
+| 10_Obra_Social_Afiliados | 04_Ventas_Facturacion | 2 |
 | 11_Reportes | 02_Catalogo_Productos | 2 |
 | 11_Reportes | 04_Ventas_Facturacion | 2 |
-| 03_Precios_Descuentos | 01_Core_Entidades | 1 |
-| 03_Precios_Descuentos | 05_Compras_Proveedores | 1 |
-| 08_Devoluciones_Cancelaciones_Reembolsos | 06_Stock_Inventario | 1 |
-| 09_Pedidos_Gestion | 04_Ventas_Facturacion | 1 |
-| 09_Pedidos_Gestion | 02_Catalogo_Productos | 1 |
-| 05_Compras_Proveedores | 02_Catalogo_Productos | 1 |
-| 07_Logistica_Envios | 09_Pedidos_Gestion | 1 |
-| 03_Precios_Descuentos | 09_Pedidos_Gestion | 1 |
-| 05_Compras_Proveedores | 06_Stock_Inventario | 1 |
-| 05_Compras_Proveedores | 07_Logistica_Envios | 1 |
-| 06_Stock_Inventario | 09_Pedidos_Gestion | 1 |
-| 11_Reportes | 01_Core_Entidades | 1 |
 | 01_Core_Entidades | 02_Catalogo_Productos | 1 |
+| 03_Precios_Descuentos | 04_Ventas_Facturacion | 1 |
+| 03_Precios_Descuentos | 09_Pedidos_Gestion | 1 |
 | 04_Ventas_Facturacion | 09_Pedidos_Gestion | 1 |
-| 07_Logistica_Envios | 05_Compras_Proveedores | 1 |
+| 05_Compras_Recepcion | 03_Precios_Descuentos | 1 |
+| 05_Compras_Recepcion | 04_Ventas_Facturacion | 1 |
+| 05_Compras_Recepcion | 06_Stock_Inventario | 1 |
 | 06_Stock_Inventario | 08_Devoluciones_Cancelaciones_Reembolsos | 1 |
+| 06_Stock_Inventario | 09_Pedidos_Gestion | 1 |
+| 07_Logistica_Envios | 02_Catalogo_Productos | 1 |
+| 07_Logistica_Envios | 09_Pedidos_Gestion | 1 |
+| 08_Devoluciones_Cancelaciones_Reembolsos | 06_Stock_Inventario | 1 |
+| 09_Pedidos_Gestion | 02_Catalogo_Productos | 1 |
+| 09_Pedidos_Gestion | 04_Ventas_Facturacion | 1 |
+| 11_Reportes | 01_Core_Entidades | 1 |
 
 ## Tablas mas referenciadas (hubs del modelo)
 
@@ -75,18 +73,18 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
 | Entidades | 01_Core_Entidades | 40 |
 | ProductosSKU | 02_Catalogo_Productos | 20 |
 | Divisas | 03_Precios_Descuentos | 14 |
-| Gestiones | 09_Pedidos_Gestion | 8 |
+| Gestiones | 09_Pedidos_Gestion | 9 |
 | Facturas | 04_Ventas_Facturacion | 8 |
-| Ventas | 04_Ventas_Facturacion | 6 |
-| remitos | 07_Logistica_Envios | 6 |
 | ProductosBase | 02_Catalogo_Productos | 6 |
+| Ventas | 04_Ventas_Facturacion | 6 |
+| remitos | 05_Compras_Recepcion | 6 |
 | Categorias | 02_Catalogo_Productos | 5 |
-| TiposIdFiscal | 01_Core_Entidades | 5 |
-| detallesListaPublico | 03_Precios_Descuentos | 5 |
 | EstadosGestiones | 09_Pedidos_Gestion | 5 |
 | ListasOrigen | 03_Precios_Descuentos | 5 |
-| obrasSociales | 10_Obra_Social_Afiliados | 4 |
+| TiposIdFiscal | 01_Core_Entidades | 5 |
+| detallesListaPublico | 03_Precios_Descuentos | 5 |
 | MetodosDePago | 04_Ventas_Facturacion | 4 |
+| descuentos | 03_Precios_Descuentos | 4 |
 
 ---
 
@@ -260,11 +258,8 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
 - **ViasDeAdministracion** (3 cols) — PK: idViaAdm
   - Columnas: idViaAdm*, via, simbolo
 
-### 03_Precios_Descuentos  (13 tablas)
+### 03_Precios_Descuentos  (12 tablas)
 
-- **CondicionesComerciales** (8 cols) — PK: idCondicion
-  - FKs: idEntidadSucursalEntrega→Entidades; idMetodoPago→MetodosDePago; idTipoPagoOC→TiposDePagoOC
-  - Columnas: idCondicion*, idMetodoPago, plazoEntrega, idTipoPagoOC, montoPago, fechaVencOC, idEntidadSucursalEntrega, descripcion
 - **Divisas** (2 cols) — PK: idDivisa
   - Columnas: idDivisa*, divisa
 - **HistorialesPrecios** (12 cols) — PK: idHistorialPrecio
@@ -342,7 +337,7 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
 - **TiposFacturas** (2 cols) — PK: idTipoFactura
   - Columnas: idTipoFactura*, tipo
 - **Ventas** (5 cols) — PK: IdVenta
-  - FKs: idEntidadEmpleado→Entidades; idFactura→Facturas; idGestion→Pedidos
+  - FKs: idEntidadEmpleado→Entidades; idFactura→Facturas; idGestion→Gestiones
   - Columnas: IdVenta*, idGestion, idFactura, fechaVenta, idEntidadEmpleado
 - **estadosNota** (2 cols) — PK: (sin PK)
   - Columnas: idEstadoNota, estado
@@ -353,8 +348,15 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
   - FKs: idDivisa→Divisas; idEntidadEmpleado→Entidades; idFactura→Facturas
   - Columnas: idNotaDebito, idFactura, fechaEmision, monto, idDivisa, idMotivoNota, idEntidadEmpleado
 
-### 05_Compras_Proveedores  (7 tablas)
+### 05_Compras_Recepcion  (14 tablas)
 
+- **ClasesRemitos** (2 cols) — PK: idClaseRemito
+  - Columnas: idClaseRemito*, clase
+- **CondicionesComerciales** (8 cols) — PK: idCondicion
+  - FKs: idEntidadSucursalEntrega→Entidades; idMetodoPago→MetodosDePago; idTipoPagoOC→TiposDePagoOC
+  - Columnas: idCondicion*, idMetodoPago, plazoEntrega, idTipoPagoOC, montoPago, fechaVencOC, idEntidadSucursalEntrega, descripcion
+- **CopiasRemitos** (2 cols) — PK: idCopiaTipo
+  - Columnas: idCopiaTipo*, copia
 - **DetallesOc** (7 cols) — PK: idDetOC
   - FKs: idCondicion→CondicionesComerciales; idOrdenCompra→OrdenesDeCompra; idProductoSKU→ProductosSKU; idDetalleListaProveedor→detallesListaProveedor
   - Columnas: idDetOC*, idOrdenCompra, idProductoSKU, idDetalleListaProveedor, cantidad, idCondicion, observacion
@@ -371,8 +373,19 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
 - **OrdenesDeCompra** (4 cols) — PK: idOrdenCompra
   - FKs: idEntidadProveedor→Entidades; idEntidadSucursal→Entidades
   - Columnas: idOrdenCompra*, idEntidadProveedor, idEntidadSucursal, fechaOC
+- **RemitosCopias** (2 cols) — PK: idRemito, idCopiaTipo
+  - FKs: idCopiaTipo→CopiasRemitos; idRemito→remitos
+  - Columnas: idRemito*, idCopiaTipo*
 - **TiposDePagoOC** (2 cols) — PK: idTipoPagoOC
   - Columnas: idTipoPagoOC*, tipo
+- **TiposRemitos** (2 cols) — PK: idTipoRemito
+  - Columnas: idTipoRemito*, tipo
+- **detallesRemito** (5 cols) — PK: idDetalleRemito
+  - FKs: idProductoSKU→ProductosSKU; idRemito→remitos
+  - Columnas: idDetalleRemito*, idRemito, idProductoSKU, cantidad, observacion
+- **remitos** (12 cols) — PK: idRemito
+  - FKs: idClaseRemito→ClasesRemitos; idCondicionIVA→condicionesFrenteIVA; idEntidadProveedor→Entidades; idEntidadSucursal→Entidades; idOrdenCompra→OrdenesDeCompra; idTipoRemito→TiposRemitos
+  - Columnas: idRemito*, idTipoRemito, idClaseRemito, ptoEmision, nroRemito, idEntidadProveedor, idEntidadSucursal, fechaEmision, fechaVencimiento, idCondicionIVA, leyenda, idOrdenCompra
 
 ### 06_Stock_Inventario  (10 tablas)
 
@@ -406,12 +419,8 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
   - FKs: idEntidadEmpleado→Entidades; IdIngresoDevolucion→IngresosDevoluciones
   - Columnas: idValidacionReIngreso*, IdIngresoDevolucion, idEntidadEmpleado, fechaValidacion, aprobado, observ
 
-### 07_Logistica_Envios  (13 tablas)
+### 07_Logistica_Envios  (6 tablas)
 
-- **ClasesRemitos** (2 cols) — PK: idClaseRemito
-  - Columnas: idClaseRemito*, clase
-- **CopiasRemitos** (2 cols) — PK: idCopiaTipo
-  - Columnas: idCopiaTipo*, copia
 - **DetallesEnvios** (7 cols) — PK: idDetallesEnvios
   - FKs: idEnvio→Envios; idUnidadMedidaPeso→UnidadesPesos
   - Columnas: idDetallesEnvios*, idEnvio, nroBulto, cantidadBultos, esFragil, peso, idUnidadMedidaPeso
@@ -428,21 +437,8 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
   - Columnas: idEntidadEmpresaLog*, CUIT, estado, razonSocial
 - **MotivosEnvios** (2 cols) — PK: idMotivoEnvio
   - Columnas: idMotivoEnvio*, motivo
-- **MotivosRemitosDevoluciones** (2 cols) — PK: (sin PK)
-  - Columnas: idMotivoDev, motivo
-- **RemitosCopias** (2 cols) — PK: idRemito, idCopiaTipo
-  - FKs: idCopiaTipo→CopiasRemitos; idRemito→remitos
-  - Columnas: idRemito*, idCopiaTipo*
-- **TiposRemitos** (2 cols) — PK: idTipoRemito
-  - Columnas: idTipoRemito*, tipo
-- **detallesRemito** (5 cols) — PK: idDetalleRemito
-  - FKs: idProductoSKU→ProductosSKU; idRemito→remitos
-  - Columnas: idDetalleRemito*, idRemito, idProductoSKU, cantidad, observacion
-- **remitos** (12 cols) — PK: idRemito
-  - FKs: idClaseRemito→ClasesRemitos; idCondicionIVA→condicionesFrenteIVA; idEntidadProveedor→Entidades; idEntidadSucursal→Entidades; idOrdenCompra→OrdenesDeCompra; idTipoRemito→TiposRemitos
-  - Columnas: idRemito*, idTipoRemito, idClaseRemito, ptoEmision, nroRemito, idEntidadProveedor, idEntidadSucursal, fechaEmision, fechaVencimiento, idCondicionIVA, leyenda, idOrdenCompra
 
-### 08_Devoluciones_Cancelaciones_Reembolsos  (21 tablas)
+### 08_Devoluciones_Cancelaciones_Reembolsos  (22 tablas)
 
 - **Cancelaciones** (3 cols) — PK: idCancelacion
   - FKs: idCancelacion→Gestiones; idMotivoCancel→MotivosCancelaciones
@@ -491,6 +487,8 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
 - **MotivosCancelaciones** (2 cols) — PK: (sin PK)
   - Columnas: idMotivoCancel, descripcion
 - **MotivosDevoluciones** (2 cols) — PK: (sin PK)
+  - Columnas: idMotivoDev, motivo
+- **MotivosRemitosDevoluciones** (2 cols) — PK: (sin PK)
   - Columnas: idMotivoDev, motivo
 - **ReembolsosRealizados** (5 cols) — PK: idReembolsoRealizado
   - FKs: idEntidadCliente→Entidades; idNotaCredito→NotasComerciales; idReembolso→ReembolsosSolicitados
@@ -549,7 +547,7 @@ Generado automaticamente a partir de `FarmaciaV2_5_Project/dbo/Tables` (172 tabl
   - FKs: idListaPreciosDescuento→ListaPreciosDescuento; idPlanObraSocial→planesObraSocial; idDetalleListaPublico→detallesListaPublico
   - Columnas: idProductoObraSocial*, idListaPreciosDescuento, porcentajeCobertura, idPlanObraSocial, idDetalleListaPublico
 - **DetallesVentasOOSS** (5 cols) — PK: IdDetalleVentaOOSS
-  - FKs: idProductoObraSocial→ListaPreciosDescuento; idProductoObraSocial→DetallesPreciosProdOOSS; idVentaOOSS→VentasOOSS
+  - FKs: idProductoObraSocial→DetallesPreciosProdOOSS; idVentaOOSS→VentasOOSS
   - Columnas: IdDetalleVentaOOSS*, idVentaOOSS, idProductoObraSocial, cantidad, observ
 - **FacturasOOSS** (5 cols) — PK: IdFacturaOOSS
   - FKs: idAfiliado→Afiliados; idFactura→Facturas; idReceta→RecetasMedicas

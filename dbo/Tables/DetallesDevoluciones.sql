@@ -9,7 +9,7 @@ CREATE TABLE [dbo].[DetallesDevoluciones] (
     CONSTRAINT [PK__Detalles__F5F8EF79AC01F6B3] PRIMARY KEY CLUSTERED ([idDetDevolucion] ASC),
     CONSTRAINT [CK_CantInsDev] CHECK ([cantidadInsDevuelto]>(0)),
     CONSTRAINT [CK_ValorInsDev] CHECK ([valorInsDevuelto]>(0)),
-    CONSTRAINT [FK__DetallesD__idMot__6C6E1476] FOREIGN KEY ([idMotivo]) REFERENCES [dbo].[MotivosRemitosDevoluciones] ([idMotivoDev]),
+    CONSTRAINT [FK__DetallesD__idMot__6C6E1476] FOREIGN KEY ([idMotivo]) REFERENCES [dbo].[MotivosDevolucionesProveedor] ([idMotivoDev]),
     CONSTRAINT [FK__DetallesD__idPro__025D5595] FOREIGN KEY ([idProductoSKU]) REFERENCES [dbo].[ProductosSKU] ([idProductoSKU]),
     CONSTRAINT [FK__DetallesD__idPro__4F9CCB9E] FOREIGN KEY ([idProductoDevuelto]) REFERENCES [dbo].[SolicitudesDevoluciones] ([idProductoDevuelto])
 );

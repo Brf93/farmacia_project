@@ -1,5 +1,9 @@
 CREATE TABLE [dbo].[ProductosFrio] (
-    [idProductoBase]     INT            IDENTITY (1, 1) NOT NULL,
+    -- Sin IDENTITY: la columna es a la vez PK y FK hacia ProductosBase (subtipo con
+    -- PK compartida, igual que ProductosMedicamentos). Con IDENTITY el motor generaba
+    -- el valor y era imposible insertar el id de un producto existente sin
+    -- SET IDENTITY_INSERT, o sea que la tabla no se podia usar.
+    [idProductoBase]     INT            NOT NULL,
     [idEcalaTempreatura] INT            NOT NULL,
     [tempMaxima]         DECIMAL (6, 2) NOT NULL,
     [tempMinima]         DECIMAL (6, 2) NOT NULL,

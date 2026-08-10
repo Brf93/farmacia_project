@@ -4,7 +4,7 @@ CREATE TABLE [dbo].[DevolucionesSolicitadas] (
     [fechaSolicitud]     DATETIME NULL,
     [idMotivoDevolucion] INT      NOT NULL,
     PRIMARY KEY CLUSTERED ([idDevolucion] ASC),
-    FOREIGN KEY ([idMotivoDevolucion]) REFERENCES [dbo].[MotivosDevoluciones] ([idMotivoDev]),
+    FOREIGN KEY ([idMotivoDevolucion]) REFERENCES [dbo].[MotivosDevolucionesCliente] ([idMotivoDev]),
     CONSTRAINT [FK__Devolucio__idDev__4FD1D5C8] FOREIGN KEY ([idDevolucion]) REFERENCES [dbo].[Gestiones] ([idGestion]),
     CONSTRAINT [FK__Devolucio__idVen__6A85CC04] FOREIGN KEY ([idVenta]) REFERENCES [dbo].[Ventas] ([IdVenta])
 );

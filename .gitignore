@@ -1,1 +1,5 @@
 .DS_Store
+
+# Artefactos de compilacion del SQL Database Project
+bin/
+obj/

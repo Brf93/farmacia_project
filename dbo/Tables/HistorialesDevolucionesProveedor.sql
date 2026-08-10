@@ -1,4 +1,4 @@
-CREATE TABLE [dbo].[HistorialesDevoluciones] (
+CREATE TABLE [dbo].[HistorialesDevolucionesProveedor] (
     [idHistDev]          INT      IDENTITY (1, 1) NOT NULL,
     [idProductoDevuelto] INT      NOT NULL,
     [idEstado]           INT      NOT NULL,

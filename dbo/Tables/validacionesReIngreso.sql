@@ -1,6 +1,9 @@
 CREATE TABLE [dbo].[validacionesReIngreso] (
     [idValidacionReIngreso] INT           IDENTITY (1, 1) NOT NULL,
-    [IdIngresoDevolucion]   INT           NOT NULL,
+    -- Nullable: una validacion de reingreso puede originarse en un lote rechazado en la
+    -- RECEPCION del proveedor (via LotesRechazados/StockRechazados), no solo en una
+    -- devolucion de cliente. Con NOT NULL, un rechazo de recepcion no se podia validar.
+    [IdIngresoDevolucion]   INT           NULL,
     [idEntidadEmpleado]     INT           NOT NULL,
     [fechaValidacion]       DATETIME      NOT NULL,
     [aprobado]              BIT           NOT NULL,
