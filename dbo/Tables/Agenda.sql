@@ -1,0 +1,8 @@
+CREATE TABLE [dbo].[Agenda] (
+    [idAgenda] INT IDENTITY (1, 1) NOT NULL,
+    CONSTRAINT [PK__Agenda__F7F3D96BAA47CD5A] PRIMARY KEY CLUSTERED ([idAgenda] ASC)
+);
+
+
+GO
+

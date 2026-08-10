@@ -1,0 +1,10 @@
+CREATE TABLE [dbo].[Paises] (
+    [idPais] INT           IDENTITY (1, 1) NOT NULL,
+    [Pais]   VARCHAR (120) NOT NULL,
+    CONSTRAINT [PK__Paises__BD2285E3DC17653E] PRIMARY KEY CLUSTERED ([idPais] ASC),
+    CONSTRAINT [UQ_Pais] UNIQUE NONCLUSTERED ([Pais] ASC)
+);
+
+
+GO
+

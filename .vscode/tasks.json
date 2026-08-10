@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "sqlproj: Build FarmaciaV2_5_Project",
+			"type": "process",
+			"command": "dotnet",
+			"args": [
+				"build",
+				"/Users/rcoleman/Documents/Proyectos personales/Farmacia DB/FarmaciaV2_5_Project/FarmaciaV2_5_Project.sqlproj"
+			],
+			"problemMatcher": "$sqlproj-problem-matcher",
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "Builds the FarmaciaV2_5_Project SQL project"
+		}
+	]
+}

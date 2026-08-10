@@ -1,0 +1,7766 @@
+{
+  "Afiliados": {
+    "columns": [
+      {
+        "name": "idAfiliado",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadCliente",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroAfiliado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idAfiliado"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadCliente",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idObraSocial",
+        "ref_table": "obrasSociales",
+        "ref_column": "idObraSocial"
+      }
+    ],
+    "unique": [
+      [
+        "nroAfiliado"
+      ]
+    ],
+    "checks": 0,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "Agenda": {
+    "columns": [
+      {
+        "name": "idAgenda",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      }
+    ],
+    "pk": [
+      "idAgenda"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "AgendasEmails": {
+    "columns": [
+      {
+        "name": "idAgendaMail",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR (255)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idAgendaMail",
+        "ref_table": "Agenda",
+        "ref_column": "idAgenda"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "AgendasEntidades": {
+    "columns": [
+      {
+        "name": "idAgendaEntidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idEntidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoContacto",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idAgenda",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idAgendaEntidad"
+    ],
+    "fks": [
+      {
+        "column": "idAgenda",
+        "ref_table": "Agenda",
+        "ref_column": "idAgenda"
+      },
+      {
+        "column": "idEntidad",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idTipoContacto",
+        "ref_table": "TiposDeContacto",
+        "ref_column": "idTipoContacto"
+      }
+    ],
+    "unique": [
+      [
+        "idEntidad",
+        "idAgenda"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "AgendasTelefonos": {
+    "columns": [
+      {
+        "name": "idAgendaTel",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "telefono",
+        "type": "VARCHAR (30)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idAgendaTel",
+        "ref_table": "Agenda",
+        "ref_column": "idAgenda"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Almacenes": {
+    "columns": [
+      {
+        "name": "idAlmacen",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "nombreAlmacen",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadSucursal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idAlmacen"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadSucursal",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Atributos": {
+    "columns": [
+      {
+        "name": "idAtributo",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "nombreAtributo",
+        "type": "VARCHAR (60)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoAtributo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idUnidadDeMedida",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "activoAtr",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idAtributo"
+    ],
+    "fks": [
+      {
+        "column": "idTipoAtributo",
+        "ref_table": "TiposAtributos",
+        "ref_column": "idTipoAtributo"
+      },
+      {
+        "column": "idUnidadDeMedida",
+        "ref_table": "UnidadesDeMedida",
+        "ref_column": "idUnidadDeMedida"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "AtributosOpciones": {
+    "columns": [
+      {
+        "name": "idOpcion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idAtributo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "valor",
+        "type": "DECIMAL (8, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "activo",
+        "type": "BIT",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idAtributo",
+        "ref_table": "Atributos",
+        "ref_column": "idAtributo"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "Autorizaciones": {
+    "columns": [
+      {
+        "name": "idAutorizacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "fechaRealizada",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (300)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idEntidadEmpleado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "autorizado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idAutorizacion"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadEmpleado",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "AutorizacionesPorGestiones": {
+    "columns": [
+      {
+        "name": "idAutorizacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idAutorizacion",
+      "idGestion"
+    ],
+    "fks": [
+      {
+        "column": "idAutorizacion",
+        "ref_table": "Autorizaciones",
+        "ref_column": "idAutorizacion"
+      },
+      {
+        "column": "idGestion",
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "CanalesDeIngreso": {
+    "columns": [
+      {
+        "name": "idCanalDeIngreso",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "canalIngreo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCanalDeIngreso"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "Cancelaciones": {
+    "columns": [
+      {
+        "name": "idCancelacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaSolicitud",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMotivoCancel",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCancelacion"
+    ],
+    "fks": [
+      {
+        "column": "idCancelacion",
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
+      },
+      {
+        "column": "idMotivoCancel",
+        "ref_table": "MotivosCancelaciones",
+        "ref_column": "idMotivoCancel"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "Categorias": {
+    "columns": [
+      {
+        "name": "idCategoria",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "categoria",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCategoria"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "categoria"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "CategoriasAtributo": {
+    "columns": [
+      {
+        "name": "idCategoria",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idAtributo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "obligatorio",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCategoria",
+      "idAtributo"
+    ],
+    "fks": [
+      {
+        "column": "idAtributo",
+        "ref_table": "Atributos",
+        "ref_column": "idAtributo"
+      },
+      {
+        "column": "idCategoria",
+        "ref_table": "Categorias",
+        "ref_column": "idCategoria"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "CategoriasPadres": {
+    "columns": [
+      {
+        "name": "idCategoria",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idPadreCategoria",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idPadreCategoria",
+      "idCategoria"
+    ],
+    "fks": [
+      {
+        "column": "idCategoria",
+        "ref_table": "Categorias",
+        "ref_column": "idCategoria"
+      },
+      {
+        "column": "idPadreCategoria",
+        "ref_table": "Categorias",
+        "ref_column": "idCategoria"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "02_Catalogo_Productos"
+  },
+  "CentrosMedicos": {
+    "columns": [
+      {
+        "name": "idCentroMedico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomCentroMedico",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCentroMedico"
+    ],
+    "fks": [
+      {
+        "column": "idCentroMedico",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [
+      [
+        "nomCentroMedico"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Ciudades": {
+    "columns": [
+      {
+        "name": "idCiudad",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idProvincia",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "Ciudad",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCiudad"
+    ],
+    "fks": [
+      {
+        "column": "idProvincia",
+        "ref_table": "Provincias",
+        "ref_column": "idProvincia"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "ClasesRemitos": {
+    "columns": [
+      {
+        "name": "idClaseRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "clase",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idClaseRemito"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "Clientes": {
+    "columns": [
+      {
+        "name": "idCliente",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoIdFiscal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroFiscal",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomCliente",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "apeCliente",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaAlta",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaNacimiento",
+        "type": "DATE",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCliente"
+    ],
+    "fks": [
+      {
+        "column": "idCliente",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idTipoIdFiscal",
+        "ref_table": "TiposIdFiscal",
+        "ref_column": "idTipoIdFiscal"
+      }
+    ],
+    "unique": [
+      [
+        "nroFiscal"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "CondicionesComerciales": {
+    "columns": [
+      {
+        "name": "idCondicion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idMetodoPago",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "plazoEntrega",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoPagoOC",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "montoPago",
+        "type": "DECIMAL (18, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaVencOC",
+        "type": "DATE",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadSucursalEntrega",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "descripcion",
+        "type": "VARCHAR (50)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCondicion"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadSucursalEntrega",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idMetodoPago",
+        "ref_table": "MetodosDePago",
+        "ref_column": "idMetodoPago"
+      },
+      {
+        "column": "idTipoPagoOC",
+        "ref_table": "TiposDePagoOC",
+        "ref_column": "idTipoPagoOC"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "03_Precios_Descuentos"
+  },
+  "CopiasRemitos": {
+    "columns": [
+      {
+        "name": "idCopiaTipo",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "copia",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCopiaTipo"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "copia"
+      ]
+    ],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "Credenciales": {
+    "columns": [
+      {
+        "name": "idCredencial",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idUsuario",
+        "type": "UNIQUEIDENTIFIER",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "password",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCredencial"
+    ],
+    "fks": [
+      {
+        "column": "idUsuario",
+        "ref_table": "Usuarios",
+        "ref_column": "idUsuario"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "DetalleIngresosDevolucion": {
+    "columns": [
+      {
+        "name": "IdDetalleIngresoDev",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "IdIngresoDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idLote",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "IdProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (400)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdDetalleIngresoDev"
+    ],
+    "fks": [
+      {
+        "column": "IdIngresoDevolucion",
+        "ref_table": "IngresosDevoluciones",
+        "ref_column": "IdIngresoDevolucion"
+      },
+      {
+        "column": "idLote",
+        "ref_table": "Lotes",
+        "ref_column": "idLote"
+      },
+      {
+        "column": "IdProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "DetallesCancelaciones": {
+    "columns": [
+      {
+        "name": "idDetCancelac",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idHistOC",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMotivo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (400)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "valorCancelado",
+        "type": "DECIMAL (18, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadCancelada",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetCancelac"
+    ],
+    "fks": [
+      {
+        "column": "idHistOC",
+        "ref_table": "HistorialesOrdenesCom",
+        "ref_column": "idHistOC"
+      },
+      {
+        "column": "idMotivo",
+        "ref_table": "MotivosOCCancel",
+        "ref_column": "idMotivoCanc"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "DetallesDePedidos": {
+    "columns": [
+      {
+        "name": "idDetallePedido",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idPedido",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDetalleListaPublico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMetodoPago",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "montoPago",
+        "type": "DECIMAL (18, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (400)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetallePedido"
+    ],
+    "fks": [
+      {
+        "column": "idDetalleListaPublico",
+        "ref_table": "detallesListaPublico",
+        "ref_column": "idDetalleListaPublico"
+      },
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idMetodoPago",
+        "ref_table": "MetodosDePago",
+        "ref_column": "idMetodoPago"
+      },
+      {
+        "column": "idPedido",
+        "ref_table": "Pedidos",
+        "ref_column": "idPedido"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "09_Pedidos_Gestion"
+  },
+  "DetallesDevolucionVenta": {
+    "columns": [
+      {
+        "name": "idDetalleDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDetalleListaPublico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observaciones",
+        "type": "VARCHAR (400)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetalleDevolucion"
+    ],
+    "fks": [
+      {
+        "column": "idDetalleListaPublico",
+        "ref_table": "detallesListaPublico",
+        "ref_column": "idDetalleListaPublico"
+      },
+      {
+        "column": "idDevolucion",
+        "ref_table": "DevolucionesSolicitadas",
+        "ref_column": "idDevolucion"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "DetallesDevoluciones": {
+    "columns": [
+      {
+        "name": "idDetDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idProductoDevuelto",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMotivo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (400)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "valorInsDevuelto",
+        "type": "DECIMAL (18, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadInsDevuelto",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetDevolucion"
+    ],
+    "fks": [
+      {
+        "column": "idMotivo",
+        "ref_table": "MotivosRemitosDevoluciones",
+        "ref_column": "idMotivoDev"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idProductoDevuelto",
+        "ref_table": "SolicitudesDevoluciones",
+        "ref_column": "idProductoDevuelto"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "DetallesEnvios": {
+    "columns": [
+      {
+        "name": "idDetallesEnvios",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idEnvio",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroBulto",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadBultos",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "esFragil",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "peso",
+        "type": "DECIMAL (4, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idUnidadMedidaPeso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetallesEnvios"
+    ],
+    "fks": [
+      {
+        "column": "idEnvio",
+        "ref_table": "Envios",
+        "ref_column": "idEnvio"
+      },
+      {
+        "column": "idUnidadMedidaPeso",
+        "ref_table": "UnidadesPesos",
+        "ref_column": "idUnidadMedidaPeso"
+      }
+    ],
+    "unique": [],
+    "checks": 3,
+    "module": "07_Logistica_Envios"
+  },
+  "DetallesFacturas": {
+    "columns": [
+      {
+        "name": "idDetalleFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDetalleListaPrecio",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMetodoPago",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "montoPago",
+        "type": "DECIMAL (18, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (400)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetalleFactura"
+    ],
+    "fks": [
+      {
+        "column": "idDetalleListaPrecio",
+        "ref_table": "detallesListaPublico",
+        "ref_column": "idDetalleListaPublico"
+      },
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idFactura",
+        "ref_table": "Facturas",
+        "ref_column": "idFactura"
+      },
+      {
+        "column": "idMetodoPago",
+        "ref_table": "MetodosDePago",
+        "ref_column": "idMetodoPago"
+      }
+    ],
+    "unique": [],
+    "checks": 3,
+    "module": "04_Ventas_Facturacion"
+  },
+  "DetallesFacturasDescuentos": {
+    "columns": [
+      {
+        "name": "IdDetalleFacturaDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "monto",
+        "type": "DECIMAL (16, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdDetalleFacturaDescuento"
+    ],
+    "fks": [
+      {
+        "column": "idDescuento",
+        "ref_table": "descuentos",
+        "ref_column": "idDescuento"
+      },
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idFactura",
+        "ref_table": "Facturas",
+        "ref_column": "idFactura"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "04_Ventas_Facturacion"
+  },
+  "DetallesFacturasImpuestos": {
+    "columns": [
+      {
+        "name": "idDetalleImpuesto",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idDetalleFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoImpuesto",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "alicuota",
+        "type": "DECIMAL (5, 2)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetalleImpuesto"
+    ],
+    "fks": [
+      {
+        "column": "idDetalleFactura",
+        "ref_table": "DetallesFacturas",
+        "ref_column": "idDetalleFactura"
+      },
+      {
+        "column": "idTipoImpuesto",
+        "ref_table": "TiposDeImpuestos",
+        "ref_column": "idTipoImpuesto"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "04_Ventas_Facturacion"
+  },
+  "DetallesFacturasOOSS": {
+    "columns": [
+      {
+        "name": "IdDetalleFacturaOOSS",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idFacturaOOSS",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "monto",
+        "type": "DECIMAL (12, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdDetalleFacturaOOSS"
+    ],
+    "fks": [
+      {
+        "column": "idFacturaOOSS",
+        "ref_table": "FacturasOOSS",
+        "ref_column": "IdFacturaOOSS"
+      },
+      {
+        "column": "idProductoObraSocial",
+        "ref_table": "DetallesPreciosProdOOSS",
+        "ref_column": "idProductoObraSocial"
+      },
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "DetallesOc": {
+    "columns": [
+      {
+        "name": "idDetOC",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idOrdenCompra",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDetalleListaProveedor",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idCondicion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observacion",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetOC"
+    ],
+    "fks": [
+      {
+        "column": "idCondicion",
+        "ref_table": "CondicionesComerciales",
+        "ref_column": "idCondicion"
+      },
+      {
+        "column": "idOrdenCompra",
+        "ref_table": "OrdenesDeCompra",
+        "ref_column": "idOrdenCompra"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idDetalleListaProveedor",
+        "ref_table": "detallesListaProveedor",
+        "ref_column": "idDetalleListaProveedor"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "05_Compras_Proveedores"
+  },
+  "DetallesPreciosProdOOSS": {
+    "columns": [
+      {
+        "name": "idProductoObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idListaPreciosDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "porcentajeCobertura",
+        "type": "DECIMAL (5, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idPlanObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDetalleListaPublico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idProductoObraSocial"
+    ],
+    "fks": [
+      {
+        "column": "idListaPreciosDescuento",
+        "ref_table": "ListaPreciosDescuento",
+        "ref_column": "idListaPreciosDescuento"
+      },
+      {
+        "column": "idPlanObraSocial",
+        "ref_table": "planesObraSocial",
+        "ref_column": "idPlanObraSocial"
+      },
+      {
+        "column": "idDetalleListaPublico",
+        "ref_table": "detallesListaPublico",
+        "ref_column": "idDetalleListaPublico"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "DetallesReembolsos": {
+    "columns": [
+      {
+        "name": "idDetalleReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idReembolsoRealizado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMetodoReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadProductoSKU",
+        "type": "INT",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "precioVenta",
+        "type": "DECIMAL (18, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idReembolsoRealizado",
+        "ref_table": "ReembolsosRealizados",
+        "ref_column": "idReembolsoRealizado"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "DetallesVentaDescuentos": {
+    "columns": [
+      {
+        "name": "IdDetalleVentaDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdDetalleVentaDescuento"
+    ],
+    "fks": [
+      {
+        "column": "idDescuento",
+        "ref_table": "descuentos",
+        "ref_column": "idDescuento"
+      },
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idFactura",
+        "ref_table": "Facturas",
+        "ref_column": "idFactura"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "04_Ventas_Facturacion"
+  },
+  "DetallesVentas": {
+    "columns": [
+      {
+        "name": "IdDetalleVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDetalleListaPublico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMetodoPago",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "montoPago",
+        "type": "DECIMAL (18, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observacion",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdDetalleVenta"
+    ],
+    "fks": [
+      {
+        "column": "idDetalleListaPublico",
+        "ref_table": "detallesListaPublico",
+        "ref_column": "idDetalleListaPublico"
+      },
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idMetodoPago",
+        "ref_table": "MetodosDePago",
+        "ref_column": "idMetodoPago"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idVenta",
+        "ref_table": "Ventas",
+        "ref_column": "IdVenta"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "04_Ventas_Facturacion"
+  },
+  "DetallesVentasImpuestos": {
+    "columns": [
+      {
+        "name": "idDetalleImpuesto",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idDetalleVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoImpuesto",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "alicuota",
+        "type": "DECIMAL (5, 2)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetalleImpuesto"
+    ],
+    "fks": [
+      {
+        "column": "idDetalleVenta",
+        "ref_table": "DetallesVentas",
+        "ref_column": "IdDetalleVenta"
+      },
+      {
+        "column": "idTipoImpuesto",
+        "ref_table": "TiposDeImpuestos",
+        "ref_column": "idTipoImpuesto"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "04_Ventas_Facturacion"
+  },
+  "DetallesVentasOOSS": {
+    "columns": [
+      {
+        "name": "IdDetalleVentaOOSS",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idVentaOOSS",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdDetalleVentaOOSS"
+    ],
+    "fks": [
+      {
+        "column": "idProductoObraSocial",
+        "ref_table": "ListaPreciosDescuento",
+        "ref_column": "idListaPreciosDescuento"
+      },
+      {
+        "column": "idProductoObraSocial",
+        "ref_table": "DetallesPreciosProdOOSS",
+        "ref_column": "idProductoObraSocial"
+      },
+      {
+        "column": "idVentaOOSS",
+        "ref_table": "VentasOOSS",
+        "ref_column": "IdVentaOSS"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "DevolucionesRealizadas": {
+    "columns": [
+      {
+        "name": "idDevolucionRealizada",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadCliente",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaDevolucion",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idNotaCredito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idEntidadCliente",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "DevolucionesSolicitadas": {
+    "columns": [
+      {
+        "name": "idDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaSolicitud",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idMotivoDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idDevolucion",
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
+      },
+      {
+        "column": "idVenta",
+        "ref_table": "Ventas",
+        "ref_column": "IdVenta"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "Divisas": {
+    "columns": [
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "divisa",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDivisa"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "03_Precios_Descuentos"
+  },
+  "Domicilios": {
+    "columns": [
+      {
+        "name": "idDomicilio",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idTipoDomicilio",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "calleNombre",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "calleNumero",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "dpto",
+        "type": "VARCHAR (20)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "codigoPostal",
+        "type": "VARCHAR (10)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idCiudad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "Barrio",
+        "type": "VARCHAR (80)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDomicilio"
+    ],
+    "fks": [
+      {
+        "column": "idTipoDomicilio",
+        "ref_table": "TiposDomicilio",
+        "ref_column": "idTipoDomicilio"
+      },
+      {
+        "column": "idCiudad",
+        "ref_table": "Ciudades",
+        "ref_column": "idCiudad"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "01_Core_Entidades"
+  },
+  "DomiciliosEntidades": {
+    "columns": [
+      {
+        "name": "idDomicilio",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDomicilio",
+      "idEntidad"
+    ],
+    "fks": [
+      {
+        "column": "idDomicilio",
+        "ref_table": "Domicilios",
+        "ref_column": "idDomicilio"
+      },
+      {
+        "column": "idEntidad",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "EmpaquesSKUCod": {
+    "columns": [
+      {
+        "name": "idTipoEmpaque",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "empaque",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoEmpaque"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "Empleados": {
+    "columns": [
+      {
+        "name": "idEmpleado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoIdFiscal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomEmp",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "apeEmp",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoEmpleado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroFiscal",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaAlta",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaNacimiento",
+        "type": "DATE",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEmpleado"
+    ],
+    "fks": [
+      {
+        "column": "idEmpleado",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idTipoIdFiscal",
+        "ref_table": "TiposIdFiscal",
+        "ref_column": "idTipoIdFiscal"
+      },
+      {
+        "column": "idTipoEmpleado",
+        "ref_table": "TiposEmpleados",
+        "ref_column": "idTipo"
+      }
+    ],
+    "unique": [
+      [
+        "nroFiscal"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Entidades": {
+    "columns": [
+      {
+        "name": "idEntidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idTipoEntidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEntidad"
+    ],
+    "fks": [
+      {
+        "column": "idTipoEntidad",
+        "ref_table": "TiposEntidades",
+        "ref_column": "idTipoEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "EntidadesDestinatarios": {
+    "columns": [
+      {
+        "name": "idEntidadDestinatario",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomDestinatario",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "apeDestinatario",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idTipoIdFiscal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroFiscal",
+        "type": "VARCHAR (20)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idEntidadDestinatario",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idTipoIdFiscal",
+        "ref_table": "TiposIdFiscal",
+        "ref_column": "idTipoIdFiscal"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Envios": {
+    "columns": [
+      {
+        "name": "idEnvio",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMotivoEnvio",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaSolicitud",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idEntidadDestinatario",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "codigoSeguimiento",
+        "type": "VARCHAR (50)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idEntidadEmpresaLog",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idEntidadDestinatario",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idEntidadEmpresaLog",
+        "ref_table": "LogisticaEmpresas",
+        "ref_column": "idEntidadEmpresaLog"
+      },
+      {
+        "column": "idGestion",
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
+      },
+      {
+        "column": "idMotivoEnvio",
+        "ref_table": "MotivosEnvios",
+        "ref_column": "idMotivoEnvio"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "EscalasTemperatura": {
+    "columns": [
+      {
+        "name": "idEscalaTemperatura",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "escala",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "letra",
+        "type": "CHAR (1)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEscalaTemperatura"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "escala"
+      ],
+      [
+        "letra"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "EstadosEnvios": {
+    "columns": [
+      {
+        "name": "idEstadoEnvio",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "estadoEnvio",
+        "type": "VARCHAR (30)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEstadoEnvio"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "estadoEnvio"
+      ]
+    ],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "EstadosGestiones": {
+    "columns": [
+      {
+        "name": "idEstadoGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "VARCHAR (30)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "EstadosLotes": {
+    "columns": [
+      {
+        "name": "idEstado",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "estado",
+        "type": "VARCHAR (30)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEstado"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "estado"
+      ]
+    ],
+    "checks": 0,
+    "module": "06_Stock_Inventario"
+  },
+  "EstadosOC": {
+    "columns": [
+      {
+        "name": "idEstado",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "estado",
+        "type": "VARCHAR (30)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEstado"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "05_Compras_Proveedores"
+  },
+  "EstadosPedidos": {
+    "columns": [
+      {
+        "name": "idEstadoPedido",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "estadoPedido",
+        "type": "VARCHAR (30)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEstadoPedido"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "estadoPedido"
+      ]
+    ],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "EstadosVentas": {
+    "columns": [
+      {
+        "name": "idEstadoVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "estadoVenta",
+        "type": "VARCHAR (30)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEstadoVenta"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "estadoVenta"
+      ]
+    ],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "Facturas": {
+    "columns": [
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idTipoFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idPtoVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroFactura",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadCliente",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadSucursal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaFactura",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idCondicionIVA",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "CUIT_CUIL",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "conOOSS",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idFactura"
+    ],
+    "fks": [
+      {
+        "column": "idCondicionIVA",
+        "ref_table": "condicionesFrenteIVA",
+        "ref_column": "idCondicionIVA"
+      },
+      {
+        "column": "idEntidadCliente",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idEntidadSucursal",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idTipoFactura",
+        "ref_table": "TiposFacturas",
+        "ref_column": "idTipoFactura"
+      },
+      {
+        "column": "idPtoVenta",
+        "ref_table": "PuntosDeVenta",
+        "ref_column": "idPuntoVenta"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "FacturasOOSS": {
+    "columns": [
+      {
+        "name": "IdFacturaOOSS",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idAfiliado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "codigoAutorizacion",
+        "type": "BIGINT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idReceta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdFacturaOOSS"
+    ],
+    "fks": [
+      {
+        "column": "idAfiliado",
+        "ref_table": "Afiliados",
+        "ref_column": "idAfiliado"
+      },
+      {
+        "column": "idFactura",
+        "ref_table": "Facturas",
+        "ref_column": "idFactura"
+      },
+      {
+        "column": "idReceta",
+        "ref_table": "RecetasMedicas",
+        "ref_column": "idReceta"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "FormasGalenicas": {
+    "columns": [
+      {
+        "name": "idFormaGalenica",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "forma",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "descripcion",
+        "type": "VARCHAR (100)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipo",
+        "type": "TINYINT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idFormaGalenica"
+    ],
+    "fks": [
+      {
+        "column": "idTipo",
+        "ref_table": "TipoFormaGalenica",
+        "ref_column": "idTipo"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "Gestiones": {
+    "columns": [
+      {
+        "name": "idGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idGestionTipo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idGestion"
+    ],
+    "fks": [
+      {
+        "column": "idGestionTipo",
+        "ref_table": "GestionesTipo",
+        "ref_column": "idGestionTipo"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "GestionesTipo": {
+    "columns": [
+      {
+        "name": "idGestionTipo",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "gestion",
+        "type": "VARCHAR (50)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idGestionTipo"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "idGestionTipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "HistorialIngresosDevoluciones": {
+    "columns": [
+      {
+        "name": "IdHistoriaIngresolDev",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "IdIngresoDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (200)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstadoIngresoDevol",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdHistoriaIngresolDev"
+    ],
+    "fks": [
+      {
+        "column": "idEstadoIngresoDevol",
+        "ref_table": "EstadosGestiones",
+        "ref_column": "idEstadoGestion"
+      },
+      {
+        "column": "IdIngresoDevolucion",
+        "ref_table": "IngresosDevoluciones",
+        "ref_column": "IdIngresoDevolucion"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "HistorialesCancelaciones": {
+    "columns": [
+      {
+        "name": "idHistorialCancelacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idCancelacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstadoGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistorialCancelacion"
+    ],
+    "fks": [
+      {
+        "column": "idCancelacion",
+        "ref_table": "Cancelaciones",
+        "ref_column": "idCancelacion"
+      },
+      {
+        "column": "idEstadoGestion",
+        "ref_table": "EstadosGestiones",
+        "ref_column": "idEstadoGestion"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "HistorialesDevoluciones": {
+    "columns": [
+      {
+        "name": "idHistDev",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idProductoDevuelto",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistDev"
+    ],
+    "fks": [
+      {
+        "column": "idEstado",
+        "ref_table": "EstadosGestiones",
+        "ref_column": "idEstadoGestion"
+      },
+      {
+        "column": "idProductoDevuelto",
+        "ref_table": "SolicitudesDevoluciones",
+        "ref_column": "idProductoDevuelto"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "HistorialesDevolucionesVentas": {
+    "columns": [
+      {
+        "name": "idHistorialDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstadoGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistorialDevolucion"
+    ],
+    "fks": [
+      {
+        "column": "idEstadoGestion",
+        "ref_table": "EstadosGestiones",
+        "ref_column": "idEstadoGestion"
+      },
+      {
+        "column": "idGestion",
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "HistorialesEnvios": {
+    "columns": [
+      {
+        "name": "idHistorialEnvio",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idEnvio",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstadoEnvio",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistorialEnvio"
+    ],
+    "fks": [
+      {
+        "column": "idEnvio",
+        "ref_table": "Envios",
+        "ref_column": "idEnvio"
+      },
+      {
+        "column": "idEstadoEnvio",
+        "ref_table": "EstadosEnvios",
+        "ref_column": "idEstadoEnvio"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "HistorialesNotasComerciales": {
+    "columns": [
+      {
+        "name": "idHistorialesNC",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "FechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstadoNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistorialesNC"
+    ],
+    "fks": [
+      {
+        "column": "idEstadoNota",
+        "ref_table": "estadosNota",
+        "ref_column": "idEstadoNota"
+      },
+      {
+        "column": "idNota",
+        "ref_table": "NotasComerciales",
+        "ref_column": "idNota"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "HistorialesOrdenesCom": {
+    "columns": [
+      {
+        "name": "idHistOC",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idOC",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistOC"
+    ],
+    "fks": [
+      {
+        "column": "idEstado",
+        "ref_table": "EstadosOC",
+        "ref_column": "idEstado"
+      },
+      {
+        "column": "idOC",
+        "ref_table": "OrdenesDeCompra",
+        "ref_column": "idOrdenCompra"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "05_Compras_Proveedores"
+  },
+  "HistorialesPedidos": {
+    "columns": [
+      {
+        "name": "idHistPedido",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idPedido",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstadoPedido",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observaciones",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistPedido"
+    ],
+    "fks": [
+      {
+        "column": "idEstadoPedido",
+        "ref_table": "EstadosPedidos",
+        "ref_column": "idEstadoPedido"
+      },
+      {
+        "column": "idPedido",
+        "ref_table": "Pedidos",
+        "ref_column": "idPedido"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "HistorialesPrecios": {
+    "columns": [
+      {
+        "name": "idHistorialPrecio",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idOrigenTipo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idListaOrigen",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "vigenciaDesde",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "vigenciaHasta",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMotivo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "precioNeto",
+        "type": "DECIMAL (10, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "alicuota",
+        "type": "DECIMAL (4, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoImpuesto",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "IdDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observaciones",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistorialPrecio"
+    ],
+    "fks": [
+      {
+        "column": "IdDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idListaOrigen",
+        "ref_table": "ListasOrigen",
+        "ref_column": "idListaOrigen"
+      },
+      {
+        "column": "idMotivo",
+        "ref_table": "Motivos",
+        "ref_column": "idMotivo"
+      },
+      {
+        "column": "idOrigenTipo",
+        "ref_table": "tiposPrecios",
+        "ref_column": "idOrigenTipo"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idTipoImpuesto",
+        "ref_table": "TiposDeImpuestos",
+        "ref_column": "idTipoImpuesto"
+      }
+    ],
+    "unique": [],
+    "checks": 3,
+    "module": "03_Precios_Descuentos"
+  },
+  "HistorialesProveedor": {
+    "columns": [
+      {
+        "name": "idHistorialProveedor",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idHistorialStock",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadProveedor",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistorialProveedor"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadProveedor",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idHistorialStock",
+        "ref_table": "HistorialesStock",
+        "ref_column": "idHistorialStock"
+      },
+      {
+        "column": "idRemito",
+        "ref_table": "remitos",
+        "ref_column": "idRemito"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "05_Compras_Proveedores"
+  },
+  "HistorialesReembolsos": {
+    "columns": [
+      {
+        "name": "idHistorialReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstadoGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistorialReembolso"
+    ],
+    "fks": [
+      {
+        "column": "idEstadoGestion",
+        "ref_table": "EstadosGestiones",
+        "ref_column": "idEstadoGestion"
+      },
+      {
+        "column": "idReembolso",
+        "ref_table": "ReembolsosSolicitados",
+        "ref_column": "idReembolso"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "HistorialesStock": {
+    "columns": [
+      {
+        "name": "idHistorialStock",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idLote",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadSucursal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadAfectada",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoOperacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistorialStock"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadSucursal",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idLote",
+        "ref_table": "Lotes",
+        "ref_column": "idLote"
+      },
+      {
+        "column": "idTipoOperacion",
+        "ref_table": "TiposOperaciones",
+        "ref_column": "idTipoOperacion"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "06_Stock_Inventario"
+  },
+  "HistorialesVentas": {
+    "columns": [
+      {
+        "name": "idHistVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "obeservaciones",
+        "type": "VARCHAR (200)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaActualiz",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstadoVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idHistVenta"
+    ],
+    "fks": [
+      {
+        "column": "idEstadoVenta",
+        "ref_table": "EstadosVentas",
+        "ref_column": "idEstadoVenta"
+      },
+      {
+        "column": "idVenta",
+        "ref_table": "Ventas",
+        "ref_column": "IdVenta"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "IngresosDevoluciones": {
+    "columns": [
+      {
+        "name": "IdIngresoDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "IdEntidadEmpleado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaIngreso",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdIngresoDevolucion"
+    ],
+    "fks": [
+      {
+        "column": "IdEntidadEmpleado",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idGestion",
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "ListaPreciosDescuento": {
+    "columns": [
+      {
+        "name": "idListaPreciosDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "fechaInicioVigencia",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaFinVigencia",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idListaPreciosDescuento"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 1,
+    "module": "03_Precios_Descuentos"
+  },
+  "ListaPreciosProveedor": {
+    "columns": [
+      {
+        "name": "idListaPreciosProveedor",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaInicioVigencia",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaFinVigencia",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idListaPreciosProveedor"
+    ],
+    "fks": [
+      {
+        "column": "idListaPreciosProveedor",
+        "ref_table": "ListasOrigen",
+        "ref_column": "idListaOrigen"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "03_Precios_Descuentos"
+  },
+  "ListaPreciosPublico": {
+    "columns": [
+      {
+        "name": "idListaPreciosPublico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaInicioVigencia",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaFinVigencia",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idListaPreciosPublico"
+    ],
+    "fks": [
+      {
+        "column": "idListaPreciosPublico",
+        "ref_table": "ListasOrigen",
+        "ref_column": "idListaOrigen"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "03_Precios_Descuentos"
+  },
+  "ListasOrigen": {
+    "columns": [
+      {
+        "name": "idListaOrigen",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "nombreLista",
+        "type": "VARCHAR (40)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idListaOrigen"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "03_Precios_Descuentos"
+  },
+  "LogisticaEmpresas": {
+    "columns": [
+      {
+        "name": "idEntidadEmpresaLog",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "CUIT",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "razonSocial",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idEntidadEmpresaLog"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadEmpresaLog",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [
+      [
+        "CUIT"
+      ],
+      [
+        "razonSocial"
+      ]
+    ],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "Lotes": {
+    "columns": [
+      {
+        "name": "idLote",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroLote",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaFabricacion",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaVencimiento",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaIngreso",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadInicialProdSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idUnidadDeMedida",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idLote"
+    ],
+    "fks": [
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idRemito",
+        "ref_table": "remitos",
+        "ref_column": "idRemito"
+      },
+      {
+        "column": "idUnidadDeMedida",
+        "ref_table": "UnidadesDeMedida",
+        "ref_column": "idUnidadDeMedida"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "06_Stock_Inventario"
+  },
+  "LotesRechazados": {
+    "columns": [
+      {
+        "name": "idLoteRechazado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroLote",
+        "type": "VARCHAR (50)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "fechaFabricacion",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "fechaVencimiento",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "fechaIngreso",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "cantidadInicialProdSKU",
+        "type": "INT",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idUnidadDeMedida",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idRemito",
+        "ref_table": "remitos",
+        "ref_column": "idRemito"
+      },
+      {
+        "column": "idUnidadDeMedida",
+        "ref_table": "UnidadesDeMedida",
+        "ref_column": "idUnidadDeMedida"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "06_Stock_Inventario"
+  },
+  "Marcas": {
+    "columns": [
+      {
+        "name": "idMarca",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "marca",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idMarca"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "marca"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "MedicamentosPrincActivo": {
+    "columns": [
+      {
+        "name": "idProductoBase",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idPrincipioActivo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fuerzaCantidad",
+        "type": "DECIMAL (10, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idUnidadFuerza",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "densidadCantidad",
+        "type": "DECIMAL (10, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idUnidadDensidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idPrincipioActivo",
+        "ref_table": "PrincipiosActivos",
+        "ref_column": "idPrincipioActivo"
+      },
+      {
+        "column": "idProductoBase",
+        "ref_table": "ProductosBase",
+        "ref_column": "idProductoBase"
+      },
+      {
+        "column": "idUnidadFuerza",
+        "ref_table": "UnidadesMedidaFuerza",
+        "ref_column": "idUnidadFuerza"
+      },
+      {
+        "column": "idUnidadDensidad",
+        "ref_table": "UnidadesDensidad",
+        "ref_column": "idUnidadDensidad"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "02_Catalogo_Productos"
+  },
+  "Medicos": {
+    "columns": [
+      {
+        "name": "idMedico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomMedico",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "apeMedico",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "matriculaNro",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "especialidad",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoFiscal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroFiscal",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaAlta",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idMedico"
+    ],
+    "fks": [
+      {
+        "column": "idMedico",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idTipoFiscal",
+        "ref_table": "TiposIdFiscal",
+        "ref_column": "idTipoIdFiscal"
+      }
+    ],
+    "unique": [
+      [
+        "matriculaNro"
+      ],
+      [
+        "nroFiscal"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "MetodosDePago": {
+    "columns": [
+      {
+        "name": "idMetodoPago",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idMetodoPago"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "MetodosReembolsos": {
+    "columns": [
+      {
+        "name": "idMetodoReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "metodo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "Motivos": {
+    "columns": [
+      {
+        "name": "idMotivo",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "motivo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idMotivo"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "motivo"
+      ]
+    ],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "MotivosCancelaciones": {
+    "columns": [
+      {
+        "name": "idMotivoCancel",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "descripcion",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "MotivosDevoluciones": {
+    "columns": [
+      {
+        "name": "idMotivoDev",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "motivo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "MotivosEnvios": {
+    "columns": [
+      {
+        "name": "idMotivoEnvio",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "motivo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idMotivoEnvio"
+    ],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "MotivosNotas": {
+    "columns": [
+      {
+        "name": "idMotivoNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "motivo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "MotivosOCCancel": {
+    "columns": [
+      {
+        "name": "idMotivoCanc",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "motivo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "05_Compras_Proveedores"
+  },
+  "MotivosRemitosDevoluciones": {
+    "columns": [
+      {
+        "name": "idMotivoDev",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "motivo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "NotasComerciales": {
+    "columns": [
+      {
+        "name": "idNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idTipoNota",
+        "ref_table": "TiposDeNota",
+        "ref_column": "idTipoNota"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "OrdenesDeCompra": {
+    "columns": [
+      {
+        "name": "idOrdenCompra",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idEntidadProveedor",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadSucursal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaOC",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idOrdenCompra"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadProveedor",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idEntidadSucursal",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "05_Compras_Proveedores"
+  },
+  "Organizaciones": {
+    "columns": [
+      {
+        "name": "idOrganizacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "razonSocial",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idPais",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idOrganizacion"
+    ],
+    "fks": [
+      {
+        "column": "idOrganizacion",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idPais",
+        "ref_table": "Paises",
+        "ref_column": "idPais"
+      }
+    ],
+    "unique": [
+      [
+        "razonSocial"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Paises": {
+    "columns": [
+      {
+        "name": "idPais",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "Pais",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idPais"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "Pais"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Pedidos": {
+    "columns": [
+      {
+        "name": "idPedido",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadCliente",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaPedido",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadSucursal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "requiereEnvio",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idCanalDeIngreso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idPedido"
+    ],
+    "fks": [
+      {
+        "column": "idCanalDeIngreso",
+        "ref_table": "CanalesDeIngreso",
+        "ref_column": "idCanalDeIngreso"
+      },
+      {
+        "column": "idEntidadCliente",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idEntidadSucursal",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idPedido",
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "PrincipiosActivos": {
+    "columns": [
+      {
+        "name": "idPrincipioActivo",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "principioActivo",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idPrincipioActivo"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "principioActivo"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "ProductoAtributo": {
+    "columns": [
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idAtributo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "valorTxt",
+        "type": "VARCHAR (50)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "valorNumero",
+        "type": "DECIMAL (18, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idOpcion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "valorFecha",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "valorBool",
+        "type": "BIT",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idAtributo",
+        "ref_table": "Atributos",
+        "ref_column": "idAtributo"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "02_Catalogo_Productos"
+  },
+  "ProductosBase": {
+    "columns": [
+      {
+        "name": "idProductoBase",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idMarca",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idCategoria",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaAlta",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "productoActivo",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idProductoBase"
+    ],
+    "fks": [
+      {
+        "column": "idCategoria",
+        "ref_table": "Categorias",
+        "ref_column": "idCategoria"
+      },
+      {
+        "column": "idMarca",
+        "ref_table": "Marcas",
+        "ref_column": "idMarca"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "ProductosFrio": {
+    "columns": [
+      {
+        "name": "idProductoBase",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idEcalaTempreatura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "tempMaxima",
+        "type": "DECIMAL (6, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "tempMinima",
+        "type": "DECIMAL (6, 2)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idProductoBase"
+    ],
+    "fks": [
+      {
+        "column": "idEcalaTempreatura",
+        "ref_table": "EscalasTemperatura",
+        "ref_column": "idEscalaTemperatura"
+      },
+      {
+        "column": "idProductoBase",
+        "ref_table": "ProductosBase",
+        "ref_column": "idProductoBase"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "02_Catalogo_Productos"
+  },
+  "ProductosMedicamentos": {
+    "columns": [
+      {
+        "name": "idProductoBase",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idFormaGalenica",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idViaAdm",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoVentaMed",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "requiereFrio",
+        "type": "BIT",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idFormaGalenica",
+        "ref_table": "FormasGalenicas",
+        "ref_column": "idFormaGalenica"
+      },
+      {
+        "column": "idProductoBase",
+        "ref_table": "ProductosBase",
+        "ref_column": "idProductoBase"
+      },
+      {
+        "column": "idTipoVentaMed",
+        "ref_table": "TiposVentaMedicamento",
+        "ref_column": "idTipoVentaMed"
+      },
+      {
+        "column": "idViaAdm",
+        "ref_table": "ViasDeAdministracion",
+        "ref_column": "idViaAdm"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "ProductosNoMedicamentos": {
+    "columns": [
+      {
+        "name": "idProductoBase",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idCategoria",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaAlta",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "productoActivo",
+        "type": "BIT",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "requiereFrio",
+        "type": "BIT",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idCategoria",
+        "ref_table": "Categorias",
+        "ref_column": "idCategoria"
+      },
+      {
+        "column": "idProductoBase",
+        "ref_table": "ProductosBase",
+        "ref_column": "idProductoBase"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "ProductosSKU": {
+    "columns": [
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idProductoBase",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "SKU",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoEnvase",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "contenidoCantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idUnidadContenido",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "requiereLote",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "requiereVencimiento",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "esFEFO",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idProductoSKU"
+    ],
+    "fks": [
+      {
+        "column": "idProductoBase",
+        "ref_table": "ProductosBase",
+        "ref_column": "idProductoBase"
+      },
+      {
+        "column": "idTipoEnvase",
+        "ref_table": "TiposDeEnvases",
+        "ref_column": "idTipoEnvase"
+      },
+      {
+        "column": "idUnidadContenido",
+        "ref_table": "UnidadesMedidaContenido",
+        "ref_column": "idUnidadContenido"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "02_Catalogo_Productos"
+  },
+  "ProveedoresEmpresas": {
+    "columns": [
+      {
+        "name": "idProveedorEmpresa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "CUIT",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "razonSocial",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaAlta",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idProveedorEmpresa"
+    ],
+    "fks": [
+      {
+        "column": "idProveedorEmpresa",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "ProveedoresPersonas": {
+    "columns": [
+      {
+        "name": "idProveedorPersona",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoIdFiscal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroFiscal",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomProv",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "apeProv",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "CUIT_CUIL",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaAlta",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idProveedorPersona"
+    ],
+    "fks": [
+      {
+        "column": "idProveedorPersona",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idTipoIdFiscal",
+        "ref_table": "TiposIdFiscal",
+        "ref_column": "idTipoIdFiscal"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Provincias": {
+    "columns": [
+      {
+        "name": "idProvincia",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idPais",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "Provincia",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idProvincia"
+    ],
+    "fks": [
+      {
+        "column": "idPais",
+        "ref_table": "Paises",
+        "ref_column": "idPais"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "PuntosDeVenta": {
+    "columns": [
+      {
+        "name": "idPuntoVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idEntidadSucursal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "códigoPV",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "activo",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idPuntoVenta"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadSucursal",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "RecetasMedicas": {
+    "columns": [
+      {
+        "name": "idReceta",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idEntidadMedico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadCliente",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadCentroMedico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "dxTLibre",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "rpTLibre",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idPrincipioActivo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadFormaGalenica",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idFormaGalenica",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idReceta"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadMedico",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idEntidadCliente",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idEntidadCentroMedico",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idFormaGalenica",
+        "ref_table": "FormasGalenicas",
+        "ref_column": "idFormaGalenica"
+      },
+      {
+        "column": "idObraSocial",
+        "ref_table": "obrasSociales",
+        "ref_column": "idObraSocial"
+      },
+      {
+        "column": "idPrincipioActivo",
+        "ref_table": "PrincipiosActivos",
+        "ref_column": "idPrincipioActivo"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "ReembolsosRealizados": {
+    "columns": [
+      {
+        "name": "idReembolsoRealizado",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadCliente",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaReembolso",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idNotaCredito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idReembolsoRealizado"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadCliente",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idNotaCredito",
+        "ref_table": "NotasComerciales",
+        "ref_column": "idNota"
+      },
+      {
+        "column": "idReembolso",
+        "ref_table": "ReembolsosSolicitados",
+        "ref_column": "idReembolso"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "ReembolsosSolicitados": {
+    "columns": [
+      {
+        "name": "idReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaSolicitud",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMotivoReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idReembolso"
+    ],
+    "fks": [
+      {
+        "column": "idMotivoReembolso",
+        "ref_table": "motivosReembolsos",
+        "ref_column": "idMotivoReembolso"
+      },
+      {
+        "column": "idReembolso",
+        "ref_table": "Gestiones",
+        "ref_column": "idGestion"
+      },
+      {
+        "column": "idVenta",
+        "ref_table": "Ventas",
+        "ref_column": "IdVenta"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "ReglasStockPorSKU": {
+    "columns": [
+      {
+        "name": "idReglasStock",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "stockMin",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "stockMax",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idReglasStock"
+    ],
+    "fks": [
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "06_Stock_Inventario"
+  },
+  "RemitosCopias": {
+    "columns": [
+      {
+        "name": "idRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idCopiaTipo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idRemito",
+      "idCopiaTipo"
+    ],
+    "fks": [
+      {
+        "column": "idCopiaTipo",
+        "ref_table": "CopiasRemitos",
+        "ref_column": "idCopiaTipo"
+      },
+      {
+        "column": "idRemito",
+        "ref_table": "remitos",
+        "ref_column": "idRemito"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "ReportesAfiliados": {
+    "columns": [
+      {
+        "name": "idReporteAfiliado",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "fechaCreacion",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idReporteAfiliado"
+    ],
+    "fks": [
+      {
+        "column": "idObraSocial",
+        "ref_table": "obrasSociales",
+        "ref_column": "idObraSocial"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "11_Reportes"
+  },
+  "ReportesFacturacion": {
+    "columns": [
+      {
+        "name": "idReporteFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "fechaCreacion",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadCliente",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idReporteFactura"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadCliente",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "11_Reportes"
+  },
+  "RolesOrgProductos": {
+    "columns": [
+      {
+        "name": "idRolOrgProductos",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idRolOrg",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idOrganizacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoBase",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idOrganizacion",
+        "ref_table": "Organizaciones",
+        "ref_column": "idOrganizacion"
+      },
+      {
+        "column": "idProductoBase",
+        "ref_table": "ProductosBase",
+        "ref_column": "idProductoBase"
+      },
+      {
+        "column": "idRolOrg",
+        "ref_table": "RolesOrganizaciones",
+        "ref_column": "idRolOrg"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "RolesOrganizaciones": {
+    "columns": [
+      {
+        "name": "idRolOrg",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "rol",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idRolOrg"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "idRolOrg"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "RolesUsuarios": {
+    "columns": [
+      {
+        "name": "idRol",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "rol",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idRol"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "rol"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "SKUsCodBarras": {
+    "columns": [
+      {
+        "name": "idCodBarra",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoCodBarra",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "codigo",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoEmpaque",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "esPrimario",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCodBarra"
+    ],
+    "fks": [
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idTipoEmpaque",
+        "ref_table": "EmpaquesSKUCod",
+        "ref_column": "idTipoEmpaque"
+      },
+      {
+        "column": "idTipoCodBarra",
+        "ref_table": "TiposCodigosBarras",
+        "ref_column": "idTipoCodBarra"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "SolicitudesDevoluciones": {
+    "columns": [
+      {
+        "name": "idProductoDevuelto",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "fechaSolicitud",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idProductoDevuelto"
+    ],
+    "fks": [
+      {
+        "column": "idRemito",
+        "ref_table": "remitos",
+        "ref_column": "idRemito"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "StockRechazados": {
+    "columns": [
+      {
+        "name": "idStockRechazo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idLoteRechazado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idAlmacen",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idEstado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idAlmacen",
+        "ref_table": "Almacenes",
+        "ref_column": "idAlmacen"
+      },
+      {
+        "column": "idEstado",
+        "ref_table": "EstadosLotes",
+        "ref_column": "idEstado"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "06_Stock_Inventario"
+  },
+  "StocksLote": {
+    "columns": [
+      {
+        "name": "idStockLote",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idLote",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idAlmacen",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadDisponible",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadEnEspera",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEstado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idStockLote"
+    ],
+    "fks": [
+      {
+        "column": "idAlmacen",
+        "ref_table": "Almacenes",
+        "ref_column": "idAlmacen"
+      },
+      {
+        "column": "idEstado",
+        "ref_table": "EstadosLotes",
+        "ref_column": "idEstado"
+      },
+      {
+        "column": "idLote",
+        "ref_table": "Lotes",
+        "ref_column": "idLote"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "06_Stock_Inventario"
+  },
+  "Sucursales": {
+    "columns": [
+      {
+        "name": "idSucursal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomSucursal",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idSucursal"
+    ],
+    "fks": [
+      {
+        "column": "idSucursal",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      }
+    ],
+    "unique": [
+      [
+        "nomSucursal"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "TipoFormaGalenica": {
+    "columns": [
+      {
+        "name": "idTipo",
+        "type": "TINYINT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "TiposAtributos": {
+    "columns": [
+      {
+        "name": "idTipoAtributo",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoAtributo"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "TiposCodigosBarras": {
+    "columns": [
+      {
+        "name": "idTipoCodBarra",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoCodBarra"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "TiposContactoEnvase": {
+    "columns": [
+      {
+        "name": "idTipoContactoEnvase",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "descripcion",
+        "type": "VARCHAR (50)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoContactoEnvase"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "TiposDeContacto": {
+    "columns": [
+      {
+        "name": "idTipoContacto",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipoContacto",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoContacto"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipoContacto"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "TiposDeEnvases": {
+    "columns": [
+      {
+        "name": "idTipoEnvase",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipoEnvase",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoContactoEnvase",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMaterialEnvase",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "descripcion",
+        "type": "VARCHAR (100)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoEnvase"
+    ],
+    "fks": [
+      {
+        "column": "idTipoContactoEnvase",
+        "ref_table": "TiposContactoEnvase",
+        "ref_column": "idTipoContactoEnvase"
+      }
+    ],
+    "unique": [
+      [
+        "tipoEnvase"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "TiposDeImpuestos": {
+    "columns": [
+      {
+        "name": "idTipoImpuesto",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoImpuesto"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "TiposDeNota": {
+    "columns": [
+      {
+        "name": "idTipoNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoNota"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "TiposDePagoOC": {
+    "columns": [
+      {
+        "name": "idTipoPagoOC",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (30)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoPagoOC"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "05_Compras_Proveedores"
+  },
+  "TiposDomicilio": {
+    "columns": [
+      {
+        "name": "idTipoDomicilio",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipoDomicilio",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoDomicilio"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipoDomicilio"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "TiposEmpleados": {
+    "columns": [
+      {
+        "name": "idTipo",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipo"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "TiposEntidades": {
+    "columns": [
+      {
+        "name": "idTipoEntidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "entidad",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoEntidad"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "entidad"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "TiposFacturas": {
+    "columns": [
+      {
+        "name": "idTipoFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoFactura"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "TiposIdFiscal": {
+    "columns": [
+      {
+        "name": "idTipoIdFiscal",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoIdFiscal"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "TiposMaterialEnvase": {
+    "columns": [
+      {
+        "name": "idTipoMaterial",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (20)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoMaterial"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "TiposOperaciones": {
+    "columns": [
+      {
+        "name": "idTipoOperacion",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoOperacion"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "09_Pedidos_Gestion"
+  },
+  "TiposRemitos": {
+    "columns": [
+      {
+        "name": "idTipoRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoRemito"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "07_Logistica_Envios"
+  },
+  "TiposVentaMedicamento": {
+    "columns": [
+      {
+        "name": "idTipoVentaMed",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoVentaMed"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "UnidadesDeMedida": {
+    "columns": [
+      {
+        "name": "idUnidadDeMedida",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "simbolo",
+        "type": "VARCHAR (10)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "unidad",
+        "type": "NCHAR (10)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idUnidadDeMedida"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "simbolo"
+      ],
+      [
+        "unidad"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "UnidadesDensidad": {
+    "columns": [
+      {
+        "name": "idUnidadDensidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "unidad",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "simbolo",
+        "type": "VARCHAR (7)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idUnidadDensidad"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "simbolo"
+      ],
+      [
+        "unidad"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "UnidadesMedidaContenido": {
+    "columns": [
+      {
+        "name": "idUnidadContenido",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "unidadMedida",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "simbolo",
+        "type": "VARCHAR (10)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idUnidadContenido"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "simbolo"
+      ],
+      [
+        "unidadMedida"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "UnidadesMedidaFuerza": {
+    "columns": [
+      {
+        "name": "idUnidadFuerza",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "unidadDeMedida",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "simbolo",
+        "type": "VARCHAR (7)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idUnidadFuerza"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "simbolo"
+      ],
+      [
+        "unidadDeMedida"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "UnidadesPesos": {
+    "columns": [
+      {
+        "name": "idUnidadMedidaPeso",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "unidad",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "simbolo",
+        "type": "VARCHAR (10)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idUnidadMedidaPeso"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "simbolo"
+      ],
+      [
+        "unidad"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "Usuarios": {
+    "columns": [
+      {
+        "name": "idUsuario",
+        "type": "UNIQUEIDENTIFIER",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaCreacion",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idRol",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idUsuario"
+    ],
+    "fks": [
+      {
+        "column": "idEntidad",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idRol",
+        "ref_table": "RolesUsuarios",
+        "ref_column": "idRol"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "Ventas": {
+    "columns": [
+      {
+        "name": "IdVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idGestion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaVenta",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadEmpleado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdVenta"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadEmpleado",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idFactura",
+        "ref_table": "Facturas",
+        "ref_column": "idFactura"
+      },
+      {
+        "column": "idGestion",
+        "ref_table": "Pedidos",
+        "ref_column": "idPedido"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "VentasOOSS": {
+    "columns": [
+      {
+        "name": "IdVentaOSS",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idAfiliado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "codigoAutorizacion",
+        "type": "BIGINT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idReceta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "IdVentaOSS"
+    ],
+    "fks": [
+      {
+        "column": "idAfiliado",
+        "ref_table": "Afiliados",
+        "ref_column": "idAfiliado"
+      },
+      {
+        "column": "idReceta",
+        "ref_table": "RecetasMedicas",
+        "ref_column": "idReceta"
+      },
+      {
+        "column": "idVenta",
+        "ref_table": "Ventas",
+        "ref_column": "IdVenta"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "ViasDeAdministracion": {
+    "columns": [
+      {
+        "name": "idViaAdm",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "via",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "simbolo",
+        "type": "VARCHAR (10)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idViaAdm"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "simbolo"
+      ]
+    ],
+    "checks": 0,
+    "module": "02_Catalogo_Productos"
+  },
+  "condicionesFrenteIVA": {
+    "columns": [
+      {
+        "name": "idCondicionIVA",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "condicion",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idCondicionIVA"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "condicion"
+      ]
+    ],
+    "checks": 0,
+    "module": "01_Core_Entidades"
+  },
+  "descuentos": {
+    "columns": [
+      {
+        "name": "idDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idTipoDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "procentaje",
+        "type": "DECIMAL (5, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaInicioVigencia",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaFinVigencia",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDescuento"
+    ],
+    "fks": [
+      {
+        "column": "idTipoDescuento",
+        "ref_table": "tiposDescuentos",
+        "ref_column": "idTipoDescuento"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "03_Precios_Descuentos"
+  },
+  "detallesListaProveedor": {
+    "columns": [
+      {
+        "name": "idDetalleListaProveedor",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idListaPreciosProveedor",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "precioCostoProvNeto",
+        "type": "DECIMAL (18, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetalleListaProveedor"
+    ],
+    "fks": [
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idListaPreciosProveedor",
+        "ref_table": "ListasOrigen",
+        "ref_column": "idListaOrigen"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "03_Precios_Descuentos"
+  },
+  "detallesListaPublico": {
+    "columns": [
+      {
+        "name": "idDetalleListaPublico",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idListaPreciosPublico",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "precioVentaBruto",
+        "type": "DECIMAL (18, 2)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetalleListaPublico"
+    ],
+    "fks": [
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idListaPreciosPublico",
+        "ref_table": "ListasOrigen",
+        "ref_column": "idListaOrigen"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "03_Precios_Descuentos"
+  },
+  "detallesRemito": {
+    "columns": [
+      {
+        "name": "idDetalleRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidad",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observacion",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idDetalleRemito"
+    ],
+    "fks": [
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idRemito",
+        "ref_table": "remitos",
+        "ref_column": "idRemito"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "07_Logistica_Envios"
+  },
+  "detallesReporteAfiliados": {
+    "columns": [
+      {
+        "name": "idDetRepotAfiliado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observacion",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idAfiliado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idReporteAfiliado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cantidadProdSKU",
+        "type": "INT",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "montoReintegro",
+        "type": "DECIMAL (18, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idReceta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idVenta",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idAfiliado",
+        "ref_table": "Afiliados",
+        "ref_column": "idAfiliado"
+      },
+      {
+        "column": "idDescuento",
+        "ref_table": "descuentos",
+        "ref_column": "idDescuento"
+      },
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idReceta",
+        "ref_table": "RecetasMedicas",
+        "ref_column": "idReceta"
+      },
+      {
+        "column": "idReporteAfiliado",
+        "ref_table": "ReportesAfiliados",
+        "ref_column": "idReporteAfiliado"
+      },
+      {
+        "column": "idVenta",
+        "ref_table": "Ventas",
+        "ref_column": "IdVenta"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "11_Reportes"
+  },
+  "detallesReporteFacturacion": {
+    "columns": [
+      {
+        "name": "idDetRepotFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idReporteFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "precioVentaNeto",
+        "type": "DECIMAL (18, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "observacion",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "cantidadProdSKU",
+        "type": "INT",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idFactura",
+        "ref_table": "Facturas",
+        "ref_column": "idFactura"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      },
+      {
+        "column": "idReporteFactura",
+        "ref_table": "ReportesFacturacion",
+        "ref_column": "idReporteFactura"
+      }
+    ],
+    "unique": [],
+    "checks": 2,
+    "module": "11_Reportes"
+  },
+  "estadosNota": {
+    "columns": [
+      {
+        "name": "idEstadoNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "estado",
+        "type": "VARCHAR (30)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "04_Ventas_Facturacion"
+  },
+  "motivosReembolsos": {
+    "columns": [
+      {
+        "name": "idMotivoReembolso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "motivoReembolso",
+        "type": "VARCHAR (120)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [],
+    "unique": [],
+    "checks": 0,
+    "module": "08_Devoluciones_Cancelaciones_Reembolsos"
+  },
+  "notasCredito": {
+    "columns": [
+      {
+        "name": "idNotaCredito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaEmision",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "monto",
+        "type": "DECIMAL (18, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMotivoNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadEmpleado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idEntidadEmpleado",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idFactura",
+        "ref_table": "Facturas",
+        "ref_column": "idFactura"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "04_Ventas_Facturacion"
+  },
+  "notasDebito": {
+    "columns": [
+      {
+        "name": "idNotaDebito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idFactura",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaEmision",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "monto",
+        "type": "DECIMAL (18, 2)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idDivisa",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idMotivoNota",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadEmpleado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idDivisa",
+        "ref_table": "Divisas",
+        "ref_column": "idDivisa"
+      },
+      {
+        "column": "idEntidadEmpleado",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idFactura",
+        "ref_table": "Facturas",
+        "ref_column": "idFactura"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "04_Ventas_Facturacion"
+  },
+  "obrasSociales": {
+    "columns": [
+      {
+        "name": "idObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "cuitObraSocial",
+        "type": "VARCHAR (50)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomObraSocial",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaAlta",
+        "type": "DATETIME",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idObraSocial"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "cuitObraSocial"
+      ]
+    ],
+    "checks": 0,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "planesObraSocial": {
+    "columns": [
+      {
+        "name": "idPlanObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idObraSocial",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nomPlan",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idPlanObraSocial"
+    ],
+    "fks": [
+      {
+        "column": "idObraSocial",
+        "ref_table": "obrasSociales",
+        "ref_column": "idObraSocial"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "10_Obra_Social_Afiliados"
+  },
+  "productosDescuento": {
+    "columns": [
+      {
+        "name": "idDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idProductoSKU",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idDescuento",
+        "ref_table": "descuentos",
+        "ref_column": "idDescuento"
+      },
+      {
+        "column": "idProductoSKU",
+        "ref_table": "ProductosSKU",
+        "ref_column": "idProductoSKU"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "03_Precios_Descuentos"
+  },
+  "rechazosStock": {
+    "columns": [
+      {
+        "name": "idValidacionReIngreso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idStockRechazo",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idValidacionReIngreso",
+      "idStockRechazo"
+    ],
+    "fks": [
+      {
+        "column": "idStockRechazo",
+        "ref_table": "StockRechazados",
+        "ref_column": "idStockRechazo"
+      },
+      {
+        "column": "idValidacionReIngreso",
+        "ref_table": "validacionesReIngreso",
+        "ref_column": "idValidacionReIngreso"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "06_Stock_Inventario"
+  },
+  "reingresosStock": {
+    "columns": [
+      {
+        "name": "idValidacionReIngreso",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idStockLote",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [],
+    "fks": [
+      {
+        "column": "idStockLote",
+        "ref_table": "StocksLote",
+        "ref_column": "idStockLote"
+      },
+      {
+        "column": "idValidacionReIngreso",
+        "ref_table": "validacionesReIngreso",
+        "ref_column": "idValidacionReIngreso"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "06_Stock_Inventario"
+  },
+  "remitos": {
+    "columns": [
+      {
+        "name": "idRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "idTipoRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idClaseRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "ptoEmision",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "nroRemito",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadProveedor",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadSucursal",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaEmision",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaVencimiento",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idCondicionIVA",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "leyenda",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      },
+      {
+        "name": "idOrdenCompra",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idRemito"
+    ],
+    "fks": [
+      {
+        "column": "idClaseRemito",
+        "ref_table": "ClasesRemitos",
+        "ref_column": "idClaseRemito"
+      },
+      {
+        "column": "idCondicionIVA",
+        "ref_table": "condicionesFrenteIVA",
+        "ref_column": "idCondicionIVA"
+      },
+      {
+        "column": "idEntidadProveedor",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idEntidadSucursal",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "idOrdenCompra",
+        "ref_table": "OrdenesDeCompra",
+        "ref_column": "idOrdenCompra"
+      },
+      {
+        "column": "idTipoRemito",
+        "ref_table": "TiposRemitos",
+        "ref_column": "idTipoRemito"
+      }
+    ],
+    "unique": [],
+    "checks": 1,
+    "module": "07_Logistica_Envios"
+  },
+  "tiposDescuentos": {
+    "columns": [
+      {
+        "name": "idTipoDescuento",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idTipoDescuento"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "03_Precios_Descuentos"
+  },
+  "tiposPrecios": {
+    "columns": [
+      {
+        "name": "idOrigenTipo",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "tipo",
+        "type": "VARCHAR (120)",
+        "not_null": true,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idOrigenTipo"
+    ],
+    "fks": [],
+    "unique": [
+      [
+        "tipo"
+      ]
+    ],
+    "checks": 0,
+    "module": "03_Precios_Descuentos"
+  },
+  "validacionesReIngreso": {
+    "columns": [
+      {
+        "name": "idValidacionReIngreso",
+        "type": "INT",
+        "not_null": true,
+        "identity": true
+      },
+      {
+        "name": "IdIngresoDevolucion",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "idEntidadEmpleado",
+        "type": "INT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "fechaValidacion",
+        "type": "DATETIME",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "aprobado",
+        "type": "BIT",
+        "not_null": true,
+        "identity": false
+      },
+      {
+        "name": "observ",
+        "type": "VARCHAR (400)",
+        "not_null": false,
+        "identity": false
+      }
+    ],
+    "pk": [
+      "idValidacionReIngreso"
+    ],
+    "fks": [
+      {
+        "column": "idEntidadEmpleado",
+        "ref_table": "Entidades",
+        "ref_column": "idEntidad"
+      },
+      {
+        "column": "IdIngresoDevolucion",
+        "ref_table": "IngresosDevoluciones",
+        "ref_column": "IdIngresoDevolucion"
+      }
+    ],
+    "unique": [],
+    "checks": 0,
+    "module": "06_Stock_Inventario"
+  }
+}
